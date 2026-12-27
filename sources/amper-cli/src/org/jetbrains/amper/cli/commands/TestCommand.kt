@@ -22,6 +22,7 @@ import org.jetbrains.amper.cli.withBackend
 import org.jetbrains.amper.engine.TaskExecutor
 import org.jetbrains.amper.events.sink.DomainEventFlatteningSink
 import org.jetbrains.amper.frontend.Model
+import org.jetbrains.amper.kotlin.native.sdk.NativeSdkTestSuite
 import org.jetbrains.amper.tasks.AllRunSettings
 import org.jetbrains.amper.tasks.TestResultsFormat
 import org.jetbrains.amper.test.FilterMode
@@ -156,6 +157,17 @@ internal class TestCommand : AmperModelAwareCommand(name = "test") {
         """.trimIndent(),
     ).multiple()
 
+    private val nativeSdkTestSuite by option(
+        "--sdk-suite",
+        help = """
+            The compiler tests to run with custom Kotlin/Native SDKs. This option only affects `native/sdk` modules.
+            - `smoke` only checks the basic features that depend on the target
+            - `stdlib` is the test suite of the standard library
+            - `box` is the test suite of the generated code
+            - `full` runs all available tests, and takes a very long time
+        """.trimIndent(),
+    ).enum<NativeSdkTestSuite> { it.id }.default(NativeSdkTestSuite.Smoke)
+
     private val format by option(
         "--format",
         help = """
@@ -190,6 +202,7 @@ internal class TestCommand : AmperModelAwareCommand(name = "test") {
                 userJvmArgs = jvmArgs,
                 testFilters = allTestFilters,
                 testResultsFormat = format,
+                nativeSdkTestSuite = nativeSdkTestSuite,
             ),
         ) { backend ->
             if (allTestFilters.isNotEmpty() && includeModules.isEmpty() && excludeModules.isEmpty() && model.modules.size > 1) {

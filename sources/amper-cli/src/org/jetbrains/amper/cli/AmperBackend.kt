@@ -396,7 +396,8 @@ class AmperBackend(
             userReadableError("No test tasks were found in the entire project")
         }
 
-        val platformsToTest = requestedPlatforms ?: currentHostRunnablePlatforms
+        // Platform-independent tasks are only meant to be run when no specific platform is requested
+        val platformsToTest = requestedPlatforms ?: (currentHostRunnablePlatforms + null)
         val platformTestTasks = allTestTasks
             .filter { it.platform in platformsToTest }
             .filterByBuildTypeAndReport(
@@ -434,7 +435,7 @@ class AmperBackend(
         CliFusReporter.log(FusEvents.TestCommandInvoked) {
             moduleCount = FusModuleCountBucket.of(testTasks.mapToSet { it.module.userReadableName }.size)
             modulesFiltered = includeModules != null || excludeModules.isNotEmpty()
-            testedPlatforms = testTasks.mapToSet { it.platform.toFusPlatform() }.toList()
+            testedPlatforms = testTasks.mapNotNull { it.platform?.toFusPlatform() }.distinct()
             this.requestedPlatforms = requestedPlatforms?.map { it.toFusPlatform() } ?: []
             requestedBuildType = buildType?.toFusBuildType()
             usedTestFilterKinds = runSettings.testFilters.fusTestFilterKinds().toList()
@@ -480,7 +481,7 @@ class AmperBackend(
                 is CheckEntry.PerformedByTask -> listOf(check.performedBy)
                 CheckEntry.Tests ->
                     taskGraph.tasks.filterIsInstance<TestTask<*>>().filter {
-                        it.module in selectedModules && it.platform in currentHostRunnablePlatforms
+                        it.module in selectedModules && it.platform in (currentHostRunnablePlatforms + null)
                     }.filterByBuildTypeAndReport(
                         explicit = null,
                         default = BuildType.Debug,

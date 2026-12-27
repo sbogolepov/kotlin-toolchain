@@ -163,6 +163,9 @@ class ProjectTemplatesTest : CliTestBase() {
 
         runCli(tempRoot, "build", configureEnvironment = { kotlinNative.configureEnvironment(this) })
         assertEquals(1, kotlinNative.buildsCount)
+
+        runCli(tempRoot, "test", configureEnvironment = { kotlinNative.configureEnvironment(this) })
+        assertContains(kotlinNative.testRuns.single(), "-Pkn.executor=${tempRoot / "tests/run.sh"}")
     }
 
     private suspend fun runInitForTemplateFromTestName(

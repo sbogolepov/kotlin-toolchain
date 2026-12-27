@@ -110,8 +110,7 @@ interface PublishTask<out R : TaskResult> : Task<R> {
     val publishesToLocalRepository: Boolean
 }
 
-interface TestTask<out R : TaskResult> : Task<R>, MaybeBuildTypeAware, PlatformAware {
-    override val platform: Platform
+interface TestTask<out R : TaskResult> : Task<R>, MaybeBuildTypeAware, MaybePlatformAware {
     val module: AmperModule
 
     /**

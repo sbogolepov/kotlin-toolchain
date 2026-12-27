@@ -5,6 +5,7 @@
 package org.jetbrains.amper.tasks
 
 import kotlinx.coroutines.Deferred
+import org.jetbrains.amper.kotlin.native.sdk.NativeSdkTestSuite
 import org.jetbrains.amper.test.TestFilter
 import java.nio.file.Path
 import kotlin.io.path.Path
@@ -144,6 +145,13 @@ sealed interface NativeDesktopRunSettings : NativeRunSettings, DesktopRunSetting
  */
 sealed interface NativeTestRunSettings : NativeRunSettings, TestRunSettings
 
+/**
+ * Settings for the tests of the Kotlin/Native compiler that are run with custom Kotlin/Native SDKs.
+ */
+sealed interface NativeSdkTestRunSettings : TestRunSettings {
+    val nativeSdkTestSuite: NativeSdkTestSuite
+}
+
 sealed interface WebRunSettings : RunSettings {
     val port: Int?
 
@@ -169,9 +177,11 @@ data class AllRunSettings(
     override val composeHotReloadSettings: ComposeHotReloadSettings? = null,
     override val port: Int? = null,
     override val openBrowser: Boolean = true,
+    override val nativeSdkTestSuite: NativeSdkTestSuite = NativeSdkTestSuite.Smoke,
 ) : JvmMainRunSettings,
     NativeDesktopRunSettings,
     MobileRunSettings,
     JvmTestRunSettings,
     NativeTestRunSettings,
+    NativeSdkTestRunSettings,
     WebRunSettings

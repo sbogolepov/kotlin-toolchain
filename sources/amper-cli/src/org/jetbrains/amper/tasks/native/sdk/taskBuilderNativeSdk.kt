@@ -32,6 +32,16 @@ internal fun ProjectTasksBuilder.setupNativeSdkTasks() {
                 sdkDependency = dependOn(taskName),
             )
         }
+        tasks.registerTask {
+            TestNativeSdkTask(
+                taskName = TestNativeSdkTask.Name(module),
+                module = module,
+                runSettings = runSettings,
+                userCacheRoot = context.userCacheRoot,
+                buildOutputRoot = context.buildOutputRoot,
+                sdkDependency = dependOn(taskName),
+            )
+        }
         val packTaskName = PackNativeSdkTask.Name(module)
         tasks.registerTask {
             PackNativeSdkTask(
