@@ -20,6 +20,7 @@ import org.jetbrains.amper.frontend.Platform
 import org.jetbrains.amper.incrementalcache.IncrementalCache
 import org.jetbrains.amper.incrementalcache.executeForFiles
 import org.jetbrains.amper.kotlin.native.sdk.NativeSdkBuilder
+import org.jetbrains.amper.kotlin.native.sdk.NativeSdkManifest
 import org.jetbrains.amper.kotlin.native.sdk.NativeSdkSources
 import org.jetbrains.amper.kotlin.native.sdk.OutdatedNativeSdkRuntimeException
 import org.jetbrains.amper.tasks.TaskOutputRoot
@@ -111,7 +112,23 @@ internal class BuildNativeSdkTask(
          * The compiler that the SDK was built for.
          */
         val compiler: KotlinNativeCompiler,
-    ) : NativeSdkResult
+    ) : NativeSdkResult {
+
+        /**
+         * Explains why the SDK with the given [manifest] can't be shared, if it only works with the very same [compiler].
+         */
+        fun describeLocalSdk(manifest: NativeSdkManifest): String {
+            val reason = if (compiler.revision.isClean) {
+                "the changes of the runtime are not limited to C and C++ implementation files. The compiler depends " +
+                        "on the headers and on the `compiler_interface` directory"
+            } else {
+                "the Kotlin/Native distribution in ${compiler.konanDistribution.homeDir} was built from sources with " +
+                        "local changes"
+            }
+            return "Kotlin/Native SDK '${manifest.id}' only works with the compiler it was built with, because " +
+                    "$reason. Such an SDK can only be published to Maven local."
+        }
+    }
 
     class Name(module: AmperModule) : ModuleTaskName<Result>(
         module = module,

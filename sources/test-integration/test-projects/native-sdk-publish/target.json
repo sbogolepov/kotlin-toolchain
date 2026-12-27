@@ -1,0 +1,4 @@
+{
+  "id": "test-sdk",
+  "targetTriple": "x86_64-test-linux-gnu"
+}

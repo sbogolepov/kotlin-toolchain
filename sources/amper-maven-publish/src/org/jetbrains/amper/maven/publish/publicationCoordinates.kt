@@ -10,6 +10,8 @@ import org.jetbrains.amper.dependency.resolution.mavenCoordinatesTrimmed
 import org.jetbrains.amper.frontend.AmperModule
 import org.jetbrains.amper.frontend.Fragment
 import org.jetbrains.amper.frontend.Platform
+import org.jetbrains.amper.frontend.schema.KotlinVersion
+import org.jetbrains.amper.frontend.schema.ProductType
 import org.jetbrains.amper.frontend.schema.effectiveArtifactId
 
 /**
@@ -17,6 +19,8 @@ import org.jetbrains.amper.frontend.schema.effectiveArtifactId
  *
  * * For `jvm/lib` modules, it's the standard group id, artifact id, and version, without the `-jvm` suffix.
  * * For `kmp/lib` modules, the common platform gets the base artifact ID, and leaf platforms use a platform suffix.
+ * * For `native/sdk` modules, the version also contains the Kotlin version, because an SDK only works with the version of
+ *   the compiler it was built for.
  */
 fun AmperModule.publicationCoordinates(platform: Platform): MavenCoordinates = when {
     platform == Platform.COMMON || !isMultiplatformPublication() -> rootPublicationCoordinates()
@@ -48,6 +52,19 @@ private fun Fragment.mavenCoordinates(artifactIdSuffix: String): MavenCoordinate
     groupId = settings.publishing.group
         ?: error("Missing 'group' in publishing settings of fragment '${name}' of module '${module.userReadableName}'"),
     artifactId = (settings.publishing.effectiveArtifactId(module)) + artifactIdSuffix,
-    version = settings.publishing.version
-        ?: error("Missing 'version' in publishing settings of fragment '${name}' of module '${module.userReadableName}'")
+    version = (settings.publishing.version
+        ?: error("Missing 'version' in publishing settings of fragment '${name}' of module '${module.userReadableName}'"))
+        .let { if (module.type == ProductType.NATIVE_SDK) nativeSdkPublicationVersion(it, settings.kotlin.version) else it }
 )
+
+private const val SNAPSHOT_SUFFIX = "-SNAPSHOT"
+
+/**
+ * Returns the version of the publication that contains the given [version] of a custom Kotlin/Native SDK for the given
+ * [kotlinVersion].
+ */
+fun nativeSdkPublicationVersion(version: String, kotlinVersion: KotlinVersion): String {
+    // Maven only supports this suffix at the very end
+    val suffix = if (version.endsWith(SNAPSHOT_SUFFIX)) SNAPSHOT_SUFFIX else ""
+    return "${version.removeSuffix(SNAPSHOT_SUFFIX)}-${kotlinVersion.notation}$suffix"
+}

@@ -13,8 +13,8 @@ import com.github.ajalt.clikt.parameters.types.enum
 import com.github.ajalt.mordant.markdown.Markdown
 import com.github.ajalt.mordant.rendering.BorderType
 import com.github.ajalt.mordant.table.table
-import org.jetbrains.amper.cli.CheckEntry
 import org.jetbrains.amper.cli.QualifiedName
+import org.jetbrains.amper.cli.availableChecks
 import org.jetbrains.amper.cli.commands.AmperModelAwareCommand
 import org.jetbrains.amper.cli.context.ProjectCliContext
 import org.jetbrains.amper.cli.filterByPluginId
@@ -58,10 +58,7 @@ internal class ShowChecksCommand : AmperModelAwareCommand(name = "checks") {
     override suspend fun run(cliContext: ProjectCliContext, model: Model) {
         val selectedModules = (modules ?: ModuleFilter.All).selectModules(model.modules)
 
-        val allChecks = selectedModules.flatMap { it.checksFromPlugins }
-            .map { CheckEntry.Custom(it).name }
-            .distinct()
-            .plus(CheckEntry.Tests.name)
+        val allChecks = selectedModules.availableChecks().map { it.name }.distinct()
 
         val checksToShow = allChecks.run {
             pluginIdFilter?.let { filterByPluginId(model, it) } ?: this

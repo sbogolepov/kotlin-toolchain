@@ -22,5 +22,32 @@ internal fun ProjectTasksBuilder.setupNativeSdkTasks() {
                 compilerDependency = dependOn(ProvideNativeSdkCompilerTask.Name(module.kotlinVersion)),
             )
         }
+        val checkTaskName = CheckNativeSdkTask.Name(module)
+        tasks.registerTask {
+            CheckNativeSdkTask(
+                taskName = checkTaskName,
+                module = module,
+                taskOutputRoot = context.getTaskOutputPath(checkTaskName),
+                incrementalCache = context.incrementalCache,
+                sdkDependency = dependOn(taskName),
+            )
+        }
+        val packTaskName = PackNativeSdkTask.Name(module)
+        tasks.registerTask {
+            PackNativeSdkTask(
+                taskName = packTaskName,
+                taskOutputRoot = context.getTaskOutputPath(packTaskName),
+                incrementalCache = context.incrementalCache,
+                sdkDependency = dependOn(taskName),
+            )
+        }
+        tasks.registerTask {
+            val _ = dependOn(checkTaskName)
+            CheckNativeSdkPublicationTask(
+                taskName = CheckNativeSdkPublicationTask.Name(module),
+                module = module,
+                sdkDependency = dependOn(taskName),
+            )
+        }
     }
 }

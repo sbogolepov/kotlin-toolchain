@@ -21,6 +21,7 @@ import io.ktor.client.statement.*
 import org.apache.maven.artifact.versioning.ComparableVersion
 import org.jetbrains.amper.cli.context.GlobalCliContext
 import org.jetbrains.amper.cli.context.ProjectCliContext
+import org.jetbrains.amper.cli.parseMavenMetadataVersions
 import org.jetbrains.amper.cli.terminal.promptBoolean
 import org.jetbrains.amper.cli.userReadableError
 import org.jetbrains.amper.cli.widgets.status.standaloneOperationProgressWidget
@@ -261,8 +262,8 @@ internal class UpdateCommand : AmperSubcommand(name = "update") {
             terminal.println("Fetching latest Kotlin Toolchain version info...")
             // TODO use the latest-version.txt file instead when we update it from our builds
             val metadataXml = fetchMavenMetadataXml()
-            xmlVersionElementRegex.findAll(metadataXml)
-                .mapNotNull { parseKotlinCliVersion(it.groupValues[1]) }
+            parseMavenMetadataVersions(metadataXml)
+                .mapNotNull { parseKotlinCliVersion(it) }
                 .filter { !it.isDevVersion || (includeDevVersions && !it.isSpecialBranchVersion) }
                 .maxByOrNull { ComparableVersion(it.fullMavenVersion) }
                 ?.fullMavenVersion
@@ -389,8 +390,6 @@ internal class UpdateCommand : AmperSubcommand(name = "update") {
 
 private val KOTLIN_CLI_DOWNLOAD_ROOT_URL = CustomizableUrl(
     "https://packages.jetbrains.team/maven/p/amper/amper", "KOTLIN_CLI_DOWNLOAD_ROOT").url
-
-private val xmlVersionElementRegex = Regex("<version>(.+?)</version>")
 
 private data class KotlinToolchainVersion(
     val versionTriplet: String,

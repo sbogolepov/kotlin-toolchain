@@ -89,6 +89,19 @@ class NativeSdkRuntimeTest : NativeSdkTestBase() {
     }
 
     @Test
+    fun `changes that tie the SDK to the compiler are reported`() = runSlowTest {
+        val kotlinNative = FakeKotlinNative.createIn(tempRoot)
+        val projectDir = testProject("native-sdk")
+        runCli(projectDir, kotlinNative, "tool", "native-sdk-runtime")
+        (projectDir / "runtime/main/cpp/Types.h").writeText("changed types\n")
+
+        val result = runCli(projectDir, kotlinNative, "check", "native-sdk")
+
+        result.assertStdoutContains("only works with the compiler it was built with")
+        result.assertStdoutContains("headers")
+    }
+
+    @Test
     fun `runtime is only available for SDK modules`() = runSlowTest {
         val kotlinNative = FakeKotlinNative.createIn(tempRoot)
 

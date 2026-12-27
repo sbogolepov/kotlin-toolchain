@@ -4,7 +4,10 @@
 
 package org.jetbrains.amper.cli
 
-import org.jetbrains.amper.frontend.plugins.CheckFromPlugin
+import org.jetbrains.amper.frontend.AmperModule
+import org.jetbrains.amper.frontend.TaskId
+import org.jetbrains.amper.frontend.schema.ProductType
+import org.jetbrains.amper.tasks.native.sdk.CheckNativeSdkTask
 
 sealed interface CheckEntry : QualifiedEntity {
     /** Builtin 'tests' check */
@@ -12,8 +15,19 @@ sealed interface CheckEntry : QualifiedEntity {
         override val name = QualifiedName("tests", null)
     }
 
-    /** Custom check from a plugin */
-    data class Custom(val custom: CheckFromPlugin) : CheckEntry {
-        override val name = QualifiedName(custom.name, custom.pluginId.value)
+    /** A check that is performed by a single task, such as a custom check from a plugin */
+    data class PerformedByTask(override val name: QualifiedName, val performedBy: TaskId) : CheckEntry
+}
+
+/**
+ * All checks that are available in these modules.
+ */
+internal fun Collection<AmperModule>.availableChecks(): List<CheckEntry> {
+    val sdkChecks = filter { it.type == ProductType.NATIVE_SDK }.map {
+        CheckEntry.PerformedByTask(QualifiedName("native-sdk", null), performedBy = CheckNativeSdkTask.Name(it).id)
     }
+    val pluginChecks = flatMap { it.checksFromPlugins }.map {
+        CheckEntry.PerformedByTask(QualifiedName(it.name, it.pluginId.value), performedBy = it.performedBy)
+    }
+    return [CheckEntry.Tests] + sdkChecks + pluginChecks
 }

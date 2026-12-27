@@ -447,7 +447,8 @@ class AmperBackend(
      * Called by the 'check' command.
      * Runs checks in the project.
      *
-     * The builtin check is "tests", which runs all tests (equivalent to `amper test`).
+     * The builtin checks are "tests", which runs all tests (equivalent to `amper test`), and "native-sdk", which checks
+     * custom Kotlin/Native SDKs.
      * Custom checks are contributed by plugins via [org.jetbrains.amper.frontend.plugins.CheckFromPlugin].
      *
      * If [modules] is specified, only checks for those modules are run.
@@ -462,8 +463,7 @@ class AmperBackend(
     ) {
         val selectedModules = modules?.map { model.getModuleByName(it) }?.toSet() ?: model.modules.toSet()
 
-        val allChecks = listOf(CheckEntry.Tests) + selectedModules.flatMap { it.checksFromPlugins }
-            .map(CheckEntry::Custom)
+        val allChecks = selectedModules.availableChecks()
 
         // Resolve all user-provided names to qualified names
         val selectedChecks = checkNames?.flatMapTo(mutableSetOf()) {
@@ -477,7 +477,7 @@ class AmperBackend(
 
         val taskIdsToRun = effectiveChecks.flatMap { check ->
             when (check) {
-                is CheckEntry.Custom -> listOf(check.custom.performedBy)
+                is CheckEntry.PerformedByTask -> listOf(check.performedBy)
                 CheckEntry.Tests ->
                     taskGraph.tasks.filterIsInstance<TestTask<*>>().filter {
                         it.module in selectedModules && it.platform in currentHostRunnablePlatforms

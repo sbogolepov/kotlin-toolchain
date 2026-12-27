@@ -25,6 +25,8 @@ import org.jetbrains.amper.frontend.schema.Checksum
 import org.jetbrains.amper.frontend.schema.effectiveArtifactId
 import org.jetbrains.amper.incrementalcache.IncrementalCache
 import org.jetbrains.amper.incrementalcache.executeForSerializable
+import org.jetbrains.amper.kotlin.native.sdk.NATIVE_SDK_ARCHIVE_EXTENSION
+import org.jetbrains.amper.kotlin.native.sdk.NATIVE_SDK_DESCRIPTOR_EXTENSION
 import org.jetbrains.amper.maven.publish.PublicationCoordinatesOverrides
 import org.jetbrains.amper.maven.publish.isMultiplatformPublication
 import org.jetbrains.amper.maven.publish.merge
@@ -49,6 +51,7 @@ import org.jetbrains.amper.tasks.metadata.kotlinToolingMetadataFor
 import org.jetbrains.amper.tasks.metadata.readKlibAbiVersion
 import org.jetbrains.amper.tasks.native.NativeCInteropGenerateKlibTask
 import org.jetbrains.amper.tasks.native.NativeCompileKlibTask
+import org.jetbrains.amper.tasks.native.sdk.PackNativeSdkTask
 import org.jetbrains.amper.tasks.native.swiftpm.SWIFTPM_METADATA_CLASSIFIER
 import org.jetbrains.amper.tasks.native.swiftpm.SWIFTPM_METADATA_EXTENSION
 import org.jetbrains.amper.tasks.native.swiftpm.swiftPMImportMetadataForPublication
@@ -63,7 +66,6 @@ import kotlin.io.path.deleteRecursively
 import kotlin.io.path.extension
 import kotlin.io.path.isDirectory
 import kotlin.io.path.listDirectoryEntries
-import kotlin.io.path.readBytes
 import kotlin.io.path.writeText
 
 class PrepareMavenPublishablesTask(
@@ -83,7 +85,11 @@ class PrepareMavenPublishablesTask(
             .map { it.result.coordinateOverridesForPublishing }
             .merge()
 
-        val platforms = if (module.isMultiplatformPublication()) module.leafPlatforms + Platform.COMMON else module.leafPlatforms
+        val platforms = when {
+            !module.type.hasPlatforms -> [Platform.COMMON] // there is only a root publication
+            module.isMultiplatformPublication() -> module.leafPlatforms + Platform.COMMON
+            else -> module.leafPlatforms
+        }
         val coordsPerPlatform = platforms.associateWith { module.publicationCoordinates(platform = it) }
         val modulePublishablesFromOtherTasks = publishableDependencies
             .flatMap { it.result.toMavenPublishables(coordsPerPlatform) }
@@ -123,7 +129,9 @@ class PrepareMavenPublishablesTask(
                     module = module,
                     platform = platform,
                     overrides = depsCoordinatesOverrides,
-                    hasMainArtifact = modulePublishablesFromOtherTasks.singleWithCoordinatesOrNull(coords) != null,
+                    // The root publication of a module can contain several files, but none of them is the main one
+                    hasMainArtifact = platform != Platform.COMMON &&
+                            modulePublishablesFromOtherTasks.singleWithCoordinatesOrNull(coords) != null,
                 ).toMavenPublishable(coords)
             }
             val meaningfulPublishables = mutableListOf<MavenPublishable>()
@@ -320,7 +328,14 @@ class PrepareMavenPublishablesTask(
     ): Path {
         val artifactId = module.publishingSettings.effectiveArtifactId(module)
         val tempPath = taskOutputRoot.path.resolve("$artifactId-${platform.pretty}.pom")
-        tempPath.writePomFor(module, platform, overrides, gradleMetadataComment = true, hasMainArtifact = hasMainArtifact)
+        tempPath.writePomFor(
+            module = module,
+            platform = platform,
+            publicationCoordsOverrides = overrides,
+            // Gradle metadata describes the variants of the module for different platforms
+            gradleMetadataComment = module.type.hasPlatforms,
+            hasMainArtifact = hasMainArtifact,
+        )
         return tempPath
     }
 
@@ -334,7 +349,7 @@ class PrepareMavenPublishablesTask(
     private suspend fun generateChecksum(publishable: MavenPublishable, algorithm: Checksum): MavenPublishable =
         withContext(Dispatchers.IO) {
             val algorithmExtension = algorithm.mavenArtifactExtensionSuffix
-            val checksum = publishable.path.readBytes().hash(algorithm.algorithmName).toHexString()
+            val checksum = publishable.path.hash(algorithm.algorithmName).toHexString()
             val checksumFileName = publishable.coordinates.mavenFileName(publishable.mavenArtifactExtension)
             val checksumFile = taskOutputRoot.path.resolve("checksums/$checksumFileName.$algorithmExtension")
             checksumFile.createParentDirectories().writeText(checksum)
@@ -428,6 +443,7 @@ private fun TaskResult.toMavenPublishables(coordsPerPlatform: Map<Platform, Mave
     is AssembleAllMetadataTask.Result -> toMavenPublishables(coordsPerPlatform)
     is AndroidAarTask.Result -> toMavenPublishables(coordsPerPlatform)
     is ComposeResourcesArchiveTask.Result -> toMavenPublishables(coordsPerPlatform)
+    is PackNativeSdkTask.Result -> toMavenPublishables(coordsPerPlatform)
     is EmptyTaskResult -> emptyList() // task ia noop and has not produced a result
     else -> error("Unsupported dependency result: ${javaClass.name}")
 }
@@ -470,6 +486,16 @@ private fun AssembleAllMetadataTask.Result.toMavenPublishables(
 private fun AndroidAarTask.Result.toMavenPublishables(
     coordsPerPlatform: Map<Platform, MavenCoordinates>
 ): List<MavenPublishable> = [ aarPath.toMavenPublishable(coordsPerPlatform.getValue(Platform.ANDROID)) ]
+
+private fun PackNativeSdkTask.Result.toMavenPublishables(
+    coordsPerPlatform: Map<Platform, MavenCoordinates>
+): List<MavenPublishable> {
+    val coordinates = coordsPerPlatform.getValue(Platform.COMMON).copy(classifier = host)
+    return [
+        archive.toMavenPublishable(coordinates, extension = NATIVE_SDK_ARCHIVE_EXTENSION),
+        descriptor.toMavenPublishable(coordinates, extension = NATIVE_SDK_DESCRIPTOR_EXTENSION),
+    ]
+}
 
 private fun ComposeResourcesArchiveTask.Result.toMavenPublishables(
     coordsPerPlatform: Map<Platform, MavenCoordinates>

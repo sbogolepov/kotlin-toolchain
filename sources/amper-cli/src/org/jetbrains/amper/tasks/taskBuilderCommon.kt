@@ -15,6 +15,7 @@ import org.jetbrains.amper.frontend.isArtifactSigningEnabled
 import org.jetbrains.amper.frontend.isMavenLocal
 import org.jetbrains.amper.frontend.isPublishingEnabled
 import org.jetbrains.amper.frontend.publishingSettings
+import org.jetbrains.amper.frontend.schema.ProductType
 import org.jetbrains.amper.frontend.shouldPublishSourcesJars
 import org.jetbrains.amper.maven.publish.isMultiplatformPublication
 import org.jetbrains.amper.tasks.ProjectTasksBuilder.Companion.getTaskOutputPath
@@ -30,6 +31,8 @@ import org.jetbrains.amper.tasks.native.NativeCInteropGenerateKlibTask
 import org.jetbrains.amper.tasks.native.NativeCompileKlibTask
 import org.jetbrains.amper.tasks.native.ProvideKotlinNativeCompilerTask
 import org.jetbrains.amper.tasks.native.canHaveCinterop
+import org.jetbrains.amper.tasks.native.sdk.CheckNativeSdkPublicationTask
+import org.jetbrains.amper.tasks.native.sdk.PackNativeSdkTask
 import org.jetbrains.amper.tasks.publication.MavenCentralPublishTask
 import org.jetbrains.amper.tasks.publication.MavenPublishTask
 import org.jetbrains.amper.tasks.publication.PrepareMavenCentralBundleTask
@@ -187,6 +190,9 @@ fun ProjectTasksBuilder.setupCommonTasks(moduleDependenciesMap: Map<AmperModule,
                     if (module.isMultiplatformPublication()) {
                         publishableDependencies += dependOn(AssembleAllMetadataTask.Name(module))
                     }
+                    if (module.type == ProductType.NATIVE_SDK) {
+                        publishableDependencies += dependOn(PackNativeSdkTask.Name(module))
+                    }
                     PrepareMavenPublishablesTask(
                         taskName = prepareMavenPublishablesTaskName,
                         module = module,
@@ -212,6 +218,9 @@ fun ProjectTasksBuilder.setupCommonTasks(moduleDependenciesMap: Map<AmperModule,
                 if (module.publishingSettings.mavenCentral.enabled) {
                     val packageTaskName = PrepareMavenCentralBundleTask.Name(module)
                     tasks.registerTask {
+                        if (module.type == ProductType.NATIVE_SDK) {
+                            val _ = dependOn(CheckNativeSdkPublicationTask.Name(module))
+                        }
                         PrepareMavenCentralBundleTask(
                             taskName = packageTaskName,
                             module = module,
@@ -234,6 +243,9 @@ fun ProjectTasksBuilder.setupCommonTasks(moduleDependenciesMap: Map<AmperModule,
                 val publishRepositories = module.mavenPublishRepositories
                 for (repository in publishRepositories) {
                     tasks.registerTask {
+                        if (module.type == ProductType.NATIVE_SDK && !repository.isMavenLocal) {
+                            val _ = dependOn(CheckNativeSdkPublicationTask.Name(module))
+                        }
                         MavenPublishTask(
                             taskName = MavenPublishTask.Name(module, repository.id),
                             module = module,
