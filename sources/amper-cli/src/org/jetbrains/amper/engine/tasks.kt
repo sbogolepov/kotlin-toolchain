@@ -124,10 +124,9 @@ interface TestTask<out R : TaskResult> : Task<R>, MaybeBuildTypeAware, PlatformA
 /**
  * A task attached to the 'build' command.
  */
-interface BuildTask<out R : TaskResult> : Task<R>, MaybeBuildTypeAware, PlatformAware {
+interface BuildTask<out R : TaskResult> : Task<R>, MaybeBuildTypeAware, MaybePlatformAware {
     val module: AmperModule
     val isTest: Boolean
-    override val platform: Platform
 }
 
 /**

@@ -1,0 +1,8 @@
+product: native/sdk
+
+description: A Kotlin/Native SDK for a custom target
+
+settings:
+  nativeSdk:
+    tests:
+      executor: tests/run.sh

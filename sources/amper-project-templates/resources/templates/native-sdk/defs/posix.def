@@ -1,0 +1,5 @@
+# The parts of POSIX that are available in Kotlin as `platform.posix`. Add other headers if you need them.
+package = platform.posix
+headers = stdio.h unistd.h
+headerFilter = stdio.h unistd.h
+compilerOpts = -D_POSIX_C_SOURCE=200809L

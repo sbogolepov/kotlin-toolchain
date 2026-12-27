@@ -1,0 +1,3 @@
+package = platform.device
+headers = device.h
+headerFilter = device.h

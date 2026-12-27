@@ -24,6 +24,7 @@ import org.jetbrains.amper.telemetry.use
 import org.jetbrains.amper.wrapper.AmperWrapperData
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
+import java.nio.file.Path
 
 internal abstract class AmperSubcommand(name: String) : SuspendingCliktCommand(name = name) {
     /**
@@ -41,6 +42,14 @@ internal abstract class AmperSubcommand(name: String) : SuspendingCliktCommand(n
      */
     protected suspend fun findCliContext(
         layoutOptions: ProjectLayoutOptions? = null,
+    ): CliContext = findCliContext(layoutOptions?.explicitProjectDir, layoutOptions?.explicitBuildDir)
+
+    /**
+     * Returns a [CliContext] for the project in [explicitProjectDir], or detects it if [explicitProjectDir] is null.
+     */
+    protected suspend fun findCliContext(
+        explicitProjectDir: Path?,
+        explicitBuildDir: Path?,
     ): CliContext = spanBuilder("Create CLI context").use {
         require(commandName.isNotBlank()) { "commandName should not be blank" }
 
@@ -48,8 +57,8 @@ internal abstract class AmperSubcommand(name: String) : SuspendingCliktCommand(n
 
         val projectContext = context(problemReporter) {
             findProjectContext(
-                explicitProjectDir = layoutOptions?.explicitProjectDir,
-                explicitBuildDir = layoutOptions?.explicitBuildDir,
+                explicitProjectDir = explicitProjectDir,
+                explicitBuildDir = explicitBuildDir,
             )
         }
         if (projectContext == null) {

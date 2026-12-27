@@ -114,6 +114,10 @@ data class TemplateFile(
         } else {
             val text = resourceUrl.openStream().bufferedReader().use { it.readText() }
             path.writeLines(transformText(text).reader().readLines())
+            if (text.startsWith("#!")) {
+                // Resources have no permissions. The result doesn't matter: it's not supported by all file systems.
+                val _ = path.toFile().setExecutable(true)
+            }
         }
     }
 }

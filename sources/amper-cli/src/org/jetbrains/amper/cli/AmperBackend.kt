@@ -159,7 +159,8 @@ class AmperBackend(
             Platform.leafPlatforms.filter { !it.isDescendantOf(Platform.APPLE) }.toSet()
         }
 
-        val platformsToCompile = platforms ?: possibleCompilationPlatforms
+        // Platform-independent tasks are only meant to be run when no specific platform is requested
+        val platformsToCompile = platforms ?: (possibleCompilationPlatforms + null)
         val modulesToCompile = (modules?.map { model.getModuleByName(it) } ?: model.modules).toSet()
 
         val tasksOfModules = taskGraph
@@ -179,7 +180,7 @@ class AmperBackend(
         CliFusReporter.log(FusEvents.BuildCommandInvoked) {
             moduleCount = FusModuleCountBucket.of(modulesToCompile.size)
             modulesFiltered = modules != null
-            builtPlatforms = tasks.map { it.platform.toFusPlatform() }
+            builtPlatforms = tasks.mapNotNull { it.platform?.toFusPlatform() }
             requestedPlatforms = platforms?.map { it.toFusPlatform() }
             requestedBuildTypes = buildTypes?.map { it.toFusBuildType() }
         }

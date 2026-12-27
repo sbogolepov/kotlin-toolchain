@@ -12,8 +12,10 @@ import kotlin.io.path.absolutePathString
 import kotlin.io.path.exists
 import kotlin.io.path.fileSize
 import kotlin.io.path.readBytes
+import kotlin.io.path.readText
 import kotlin.io.path.relativeTo
 import kotlin.io.path.walk
+import kotlin.io.path.writeText
 import kotlin.sequences.sorted
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -61,4 +63,13 @@ internal fun assertFileExists(path: Path) {
     assertTrue("File $path does not exist") {
         path.exists()
     }
+}
+
+/**
+ * Replaces all occurrences of [oldText] in this file with [newText]. The [oldText] must be present in the file.
+ */
+internal fun Path.replaceText(oldText: String, newText: String) {
+    val text = readText()
+    check(oldText in text) { "No '$oldText' in $this" }
+    writeText(text.replace(oldText, newText))
 }

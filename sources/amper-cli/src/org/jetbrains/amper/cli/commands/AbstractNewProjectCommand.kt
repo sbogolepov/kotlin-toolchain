@@ -23,7 +23,12 @@ import org.jetbrains.amper.agentdetection.Agent
 import org.jetbrains.amper.agentdetection.detectAgent
 import org.jetbrains.amper.agentdetection.detectInstalledAgents
 import org.jetbrains.amper.agentdetection.isRunByAgent
+import org.jetbrains.amper.cli.UserReadableError
 import org.jetbrains.amper.cli.analytics.CliFusReporter
+import org.jetbrains.amper.cli.commands.tools.NATIVE_SDK_PORT_TOOL_NAME
+import org.jetbrains.amper.cli.commands.tools.updateNativeSdkPorts
+import org.jetbrains.amper.cli.context.ProjectCliContext
+import org.jetbrains.amper.cli.project.preparePluginsAndReadModel
 import org.jetbrains.amper.cli.terminal.interactiveMultiSelectList
 import org.jetbrains.amper.cli.terminal.interactiveSelectList
 import org.jetbrains.amper.cli.terminal.promptBoolean
@@ -32,6 +37,7 @@ import org.jetbrains.amper.cli.widgets.withIndeterminateProgress
 import org.jetbrains.amper.fus.schema.FusEvents
 import org.jetbrains.amper.fus.schema.FusNewProjectTargetPlatform
 import org.jetbrains.amper.fus.schema.NewProjectCommand
+import org.jetbrains.amper.kotlin.native.sdk.NativeSdkServices
 import org.jetbrains.amper.projectwizard.DefaultInteractiveKotlinMultiplatformTargets
 import org.jetbrains.amper.projectwizard.GitInitResult
 import org.jetbrains.amper.projectwizard.InvalidProjectIdException
@@ -51,6 +57,7 @@ internal const val ProjectIdPrompt = "Project id"
 
 private const val ComposeDesktopTemplateId = "compose-desktop"
 private const val KmpLibraryTemplateId = "kotlin-multiplatform-library"
+private const val NativeSdkTemplateId = "native-sdk"
 private const val ProjectIdHelpHint = "See --help for --project-id requirements."
 private const val ProjectIdImpact =
     "Changing it later requires updating source packages, source layout, and platform configuration, so choose carefully."
@@ -197,6 +204,9 @@ internal sealed class AbstractNewProjectCommand(name: String) : AmperSubcommand(
         if (mode is NewProjectMode.KotlinMultiplatformApp && !noGit) {
             initGitRepositoryAndReport(outputDir)
         }
+        if (mode is NewProjectMode.FromTemplate && mode.template.id == NativeSdkTemplateId) {
+            copyNativeSdkServices(outputDir)
+        }
 
         printSuccessfulCommandConclusion("Project successfully generated")
         reportProjectCreated(outputDir, mode, agents)
@@ -207,6 +217,22 @@ internal sealed class AbstractNewProjectCommand(name: String) : AmperSubcommand(
         val workingDir = Path(System.getProperty("user.dir"))
         if (!noAi && mode.configuresComposeHotReloadMcp() && isRunByAgent()) {
             printMcpReloadHintForAgent(outputDir, workingDir)
+        }
+    }
+
+    /**
+     * Copies the services of the Kotlin/Native runtime to the new project, so that they can be replaced there.
+     *
+     * They are not a part of the template, because they have to correspond to the version of the compiler.
+     */
+    private suspend fun copyNativeSdkServices(projectDir: Path) {
+        val cliContext = findCliContext(explicitProjectDir = projectDir, explicitBuildDir = null) as ProjectCliContext
+        setProjectSpecificState(cliContext)
+        try {
+            updateNativeSdkPorts(cliContext, cliContext.preparePluginsAndReadModel(), NativeSdkServices.All)
+        } catch (e: UserReadableError) {
+            logger.warn("${e.message}\nThe project was generated without the services of the Kotlin/Native runtime. " +
+                    "If you need to replace them, run `kotlin tool $NATIVE_SDK_PORT_TOOL_NAME --all` in the project later.")
         }
     }
 
@@ -277,7 +303,7 @@ internal sealed class AbstractNewProjectCommand(name: String) : AmperSubcommand(
         when (mode) {
             is NewProjectMode.KotlinMultiplatformApp -> printRunHint(cd)
             is NewProjectMode.FromTemplate -> when (mode.template.id) {
-                KmpLibraryTemplateId -> printBuildHint(cd)
+                KmpLibraryTemplateId, NativeSdkTemplateId -> printBuildHint(cd)
                 else -> printRunHint(cd)
             }
         }

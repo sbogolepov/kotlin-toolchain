@@ -1,0 +1,13 @@
+{
+  "id": "my-native-sdk",
+  "targetTriple": "x86_64-custom-linux-gnu",
+  "dependencies": "$toolchainDependency.linux_x64",
+  "gccToolchain": "$gccToolchain.linux_x64",
+  "targetSysRoot": "$targetSysRoot.linux_x64",
+  "libGcc": "$libGcc.linux_x64",
+  "dynamicLinker": "$dynamicLinker.linux_x64",
+  "abiSpecificLibraries": "$abiSpecificLibraries.linux_x64",
+  "crtFilesLocation": "$crtFilesLocation.linux_x64",
+  "linkerKonanFlags": "$linkerKonanFlags.linux_x64",
+  "compilerExtension": "port.DevicePort"
+}

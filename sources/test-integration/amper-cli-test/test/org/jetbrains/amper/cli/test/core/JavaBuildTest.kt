@@ -7,6 +7,7 @@ package org.jetbrains.amper.cli.test.core
 import org.jetbrains.amper.cli.test.CliTestBase
 import org.jetbrains.amper.cli.test.utils.assertJavaIncrementalCompilationState
 import org.jetbrains.amper.cli.test.utils.assertStderrContains
+import org.jetbrains.amper.cli.test.utils.replaceText
 import org.jetbrains.amper.cli.test.utils.runSlowTest
 import org.jetbrains.amper.test.AmperCliResult
 import org.jetbrains.amper.test.Dirs
@@ -21,10 +22,8 @@ import kotlin.io.path.div
 import kotlin.io.path.exists
 import kotlin.io.path.invariantSeparatorsPathString
 import kotlin.io.path.moveTo
-import kotlin.io.path.readText
 import kotlin.io.path.relativeTo
 import kotlin.io.path.walk
-import kotlin.io.path.writeText
 import kotlin.test.DefaultAsserter.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -180,11 +179,6 @@ class JavaBuildTest : CliTestBase() {
 
         val result2 = runWithJic(projectRoot, moduleName = "main")
         assertEquals("Hello from Main1, Small1, Big1", result2.realStdout())
-    }
-
-    private fun Path.replaceText(oldText: String, newText: String) {
-        val newJavaWorld = this.readText().replace(oldText, newText)
-        this.writeText(newJavaWorld)
     }
 
     private fun getSourceProjectRoot(projectName: String): Path =

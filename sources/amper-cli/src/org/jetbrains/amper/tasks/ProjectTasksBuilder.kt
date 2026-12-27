@@ -30,6 +30,9 @@ import org.jetbrains.amper.tasks.jvm.setupJvmTasks
 import org.jetbrains.amper.tasks.ksp.setupKspTasks
 import org.jetbrains.amper.tasks.maven.setupMavenCompatibilityTasks
 import org.jetbrains.amper.tasks.native.ProvideKotlinNativeCompilerTask
+import org.jetbrains.amper.tasks.native.sdk.ProvideNativeSdkCompilerTask
+import org.jetbrains.amper.tasks.native.sdk.customKonanHomeForSdks
+import org.jetbrains.amper.tasks.native.sdk.setupNativeSdkTasks
 import org.jetbrains.amper.tasks.native.setupNativeTasks
 import org.jetbrains.amper.tasks.native.swiftpm.setupSwiftPMTasks
 import org.jetbrains.amper.tasks.wasm.setupWasmJsTasks
@@ -64,6 +67,7 @@ class ProjectTasksBuilder(
         setupMavenCompatibilityTasks()
         setupAndroidTasks(moduleDependenciesMap)
         setupNativeTasks(moduleDependenciesMap)
+        setupNativeSdkTasks()
         setupSwiftPMTasks()
         setupWasmJsTasks(moduleDependenciesMap)
         setupWasmWasiTasks()
@@ -106,6 +110,17 @@ class ProjectTasksBuilder(
                         kotlinVersion = kotlinVersion,
                         userCacheRoot = context.userCacheRoot,
                         compilerRuntime = dependOn(ProvideKotlinCompilerRuntimeTask.Name),
+                    )
+                }
+                val customKonanHome = customKonanHomeForSdks()
+                tasks.registerTask {
+                    ProvideNativeSdkCompilerTask(
+                        kotlinVersion = kotlinVersion,
+                        customKonanHome = customKonanHome,
+                        nativeCompilerDependency = if (customKonanHome == null) {
+                            dependOn(ProvideKotlinNativeCompilerTask.Name(kotlinVersion))
+                        } else null,
+                        compilerRuntimeDependency = dependOn(ProvideKotlinCompilerRuntimeTask.Name),
                     )
                 }
                 tasks.registerTask {

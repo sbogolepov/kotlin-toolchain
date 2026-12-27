@@ -5,7 +5,9 @@
 package org.jetbrains.amper.cli.test.smoke
 
 import org.jetbrains.amper.cli.test.CliTestBase
+import org.jetbrains.amper.cli.test.utils.FakeKotlinNative
 import org.jetbrains.amper.cli.test.utils.UpdatedAttribute
+import org.jetbrains.amper.cli.test.utils.assertStdoutContains
 import org.jetbrains.amper.cli.test.utils.assertStdoutDoesNotContain
 import org.jetbrains.amper.cli.test.utils.readTelemetrySpans
 import org.jetbrains.amper.cli.test.utils.runSlowTest
@@ -14,6 +16,7 @@ import org.jetbrains.amper.system.info.OsFamily
 import org.jetbrains.amper.telemetry.getAttribute
 import org.jetbrains.amper.test.AmperCliResult
 import org.jetbrains.amper.test.Dirs
+import org.jetbrains.amper.test.LinuxOnly
 import org.jetbrains.amper.test.LocalAmperPublication
 import org.jetbrains.amper.test.MacOnly
 import org.jetbrains.amper.test.spans.SpansTestCollector
@@ -150,11 +153,27 @@ class ProjectTemplatesTest : CliTestBase() {
         runCli(tempRoot, "run")
     }
 
-    private suspend fun runInitForTemplateFromTestName(testInfo: TestInfo): AmperCliResult =
+    @Test
+    @LinuxOnly
+    fun `native-sdk`(testInfo: TestInfo) = runSlowTest {
+        val kotlinNative = FakeKotlinNative.createIn(tempRoot / "fake-kotlin-native")
+        val initResult = runInitForTemplateFromTestName(testInfo) { kotlinNative.configureEnvironment(this) }
+        initResult.assertStdoutContains("kotlin build")
+        initResult.assertStdoutDoesNotContain("kotlin run")
+
+        runCli(tempRoot, "build", configureEnvironment = { kotlinNative.configureEnvironment(this) })
+        assertEquals(1, kotlinNative.buildsCount)
+    }
+
+    private suspend fun runInitForTemplateFromTestName(
+        testInfo: TestInfo,
+        configureEnvironment: MutableMap<String, String>.() -> Unit = {},
+    ): AmperCliResult =
         runCli(
             tempRoot,
             "init", "--no-ai", "--from-template=${templateNameFromTestName(testInfo.testMethod.get().name)}",
             wrapperMode = WrapperMode.GlobalIntrinsicVersion,
+            configureEnvironment = configureEnvironment,
         )
 
     /**

@@ -16,6 +16,9 @@ internal class ToolCommand : AmperSubcommand(name = "tool") {
             JdkToolCommand(),
             KeystoreToolCommand(),
             KlibToolCommand(),
+            NativeSdkPortToolCommand(),
+            NativeSdkRuntimeToolCommand(),
+            NativeSdkTargetToolCommand(),
             XCodeIntegrationCommand(),
             ConvertProjectCommand(),
         )

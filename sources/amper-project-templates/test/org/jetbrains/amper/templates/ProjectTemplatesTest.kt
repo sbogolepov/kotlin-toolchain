@@ -10,6 +10,7 @@ import kotlin.io.path.createTempDirectory
 import kotlin.io.path.deleteRecursively
 import kotlin.io.path.div
 import kotlin.io.path.exists
+import kotlin.io.path.isExecutable
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.name
@@ -22,6 +23,7 @@ import kotlin.test.assertContains
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 private const val TestProjectId = "org.example.project"
 
@@ -42,6 +44,7 @@ class ProjectTemplatesTest {
             "jvm-cli" to "JVM console application",
             "kotlin-multiplatform-library" to "Kotlin Multiplatform library",
             "ktor-server" to "Ktor server application",
+            "native-sdk" to "Kotlin/Native SDK for a custom target",
             "spring-boot-kotlin" to "Spring Boot application (Kotlin)",
         )
 
@@ -63,6 +66,16 @@ class ProjectTemplatesTest {
                     "Template '${template.id}' must not create an .idea directory.",
                 )
             }
+        }
+    }
+
+    @Test
+    fun `scripts are executable`() {
+        val template = AmperProjectTemplates.availableTemplates.single { it.id == "native-sdk" }
+        withTempDir { outputDir ->
+            template.extractTo(outputDir, projectName = "Sample App")
+
+            assertTrue((outputDir / "tests/run.sh").isExecutable())
         }
     }
 
