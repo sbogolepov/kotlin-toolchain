@@ -196,6 +196,8 @@ Supported product types and platforms:
 | `kmp/lib`          | A reusable Kotlin Multiplatform library that other modules can depend on.                | any (the list must be specified explicitly)           |
 | `linux/app`        | A native Linux application.                                                              | `linuxArm64`, `linuxX64`       |
 | `macos/app`        | A native macOS application.                                                              | `macosArm64`<br/>~~`macosX64`~~ (deprecated)          |
+| `native/app`       | A native application for the target of a [custom Kotlin/Native SDK](../user-guide/product-types/native-sdk.md#using-your-sdk). | `customSdk` |
+| `native/sdk`       | A custom Kotlin/Native SDK (see [Kotlin/Native SDK](../user-guide/product-types/native-sdk.md)). | none (the SDK describes its own target) |
 | `wasm-js/app`      | A Wasm (JS) application.                                                                 | `wasmJs`                                              |
 | `wasm-wasi/app`    | A Wasm (WASI) application.                                                               | `wasmWasi`                                            |
 | `windows/app`      | A native Windows application.                                                            | `mingwX64`                                            |
@@ -883,11 +885,13 @@ settings:
 
 ### `settings.native`
 
-`settings.native` configures settings specific to native applications.
+`settings.native` configures settings specific to Kotlin/Native.
 
-| Attribute            | Default | Description                                                        |
-|----------------------|---------|--------------------------------------------------------------------|
-| `entryPoint: string` | `null`  | The fully-qualified name of the application's entry point function |
+| Attribute            | Default | Description                                                                                                                                                                                                                                                                                                                   |
+|----------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `entryPoint: string` | `null`  | The fully-qualified name of the application's entry point function. Only applicable to native applications.                                                                                                                                                                                                                   |
+| `sdk: string`        | `null`  | The [custom Kotlin/Native SDK](../user-guide/product-types/native-sdk.md#using-your-sdk) to build this module with: the path to a module of type `native/sdk`, or the Maven coordinates of a published SDK. Only applicable to the `customSdk` platform. It's required for `native/app`. A library without this setting works with any SDK, but can't use the libraries of the SDK. |
+| `executor: path`     | `null`  | The executable file that runs the programs and tests of this module, for example in an emulator or on a device. It gets the path to the program as the first argument, followed by the arguments of the program. Only applicable to the `customSdk` platform. By default, `settings.nativeSdk.tests.executor` of the module of the SDK is used. If the SDK is published, or doesn't specify this file, the programs are run directly. |
 
 Example:
 
@@ -896,6 +900,41 @@ Example:
 settings:
   native:
     entryPoint: com.example.MainKt.main
+```
+
+```yaml
+# Build an application with the SDK from another module of the project
+product: native/app
+
+settings:
+  native:
+    sdk: //my-sdk
+```
+
+### `settings.nativeSdk`
+
+`settings.nativeSdk` configures [custom Kotlin/Native SDKs](../user-guide/product-types/native-sdk.md).
+It is only applicable to modules with the `native/sdk` product type.
+
+| Attribute       | Default | Description                                                                                      |
+|-----------------|---------|--------------------------------------------------------------------------------------------------|
+| `tests: object` |         | Configures how the tests of the Kotlin/Native compiler are run with the SDK by `kotlin test`.    |
+
+#### `settings.nativeSdk.tests`
+
+| Attribute                | Default | Description                                                                                                                                                                                                                       |
+|--------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `executor: path`         | `null`  | The executable file that runs the compiled tests, for example in an emulator or on a device. It gets the path to the compiled test as the first argument, followed by the arguments of this test. If not specified, the tests are only compiled. This file also runs the applications that are built with the SDK, and their tests. |
+| `expectedFailures: path` | `null`  | The TSV file with the tests that are known to fail with the SDK. Such failures are not reported, but the tests that unexpectedly pass are.                                                                                     |
+
+Example:
+
+```yaml
+settings:
+  nativeSdk:
+    tests:
+      executor: tests/run.sh
+      expectedFailures: tests/expected-failures.tsv
 ```
 
 ### `settings.publishing`

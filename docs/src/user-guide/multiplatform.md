@@ -46,11 +46,12 @@ common
      │       ├─ tvosArm64
      │       ├─ tvosSimulatorArm64
      │       ╰─ tvosX64 (deprecated)
-     ╰─ androidNative
-         ├─ androidNativeArm32
-         ├─ androidNativeArm64
-         ├─ androidNativeX64
-         ╰─ androidNativeX86
+     ├─ androidNative
+     │   ├─ androidNativeArm32
+     │   ├─ androidNativeArm64
+     │   ├─ androidNativeX64
+     │   ╰─ androidNativeX86
+     ╰─ customSdk (any target of a custom Kotlin/Native SDK)
 ```
 
 !!! warning "The platforms listed here are not all equally supported or tested."

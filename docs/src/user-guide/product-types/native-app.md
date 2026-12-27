@@ -1,5 +1,5 @@
 ---
-description: Learn how to build Kotlin/Native applications for the Linux, macOS, and Windows platforms using the Kotlin Toolchain.
+description: Learn how to build Kotlin/Native applications for Linux, macOS, Windows, and custom targets using the Kotlin Toolchain.
 ---
 # :fontawesome-solid-microchip: Kotlin/Native application
 
@@ -9,6 +9,7 @@ There are several product types for the supported target platforms:
 - `linux/app` - a native Linux application
 - `macos/app` - a native macOS application
 - `windows/app` - a native Windows application
+- `native/app` - an application for a target that is added by a [custom Kotlin/Native SDK](native-sdk.md#using-your-sdk)
 
 !!! tip "Using IntelliJ IDEA?"
 

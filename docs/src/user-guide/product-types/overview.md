@@ -19,9 +19,11 @@ Here is the list of supported product types:
 | [`windows/app`](native-app.md)                       | A Kotlin/Native mingw-w64 application                                                                               |
 | [`linux/app`](native-app.md)                         | A Kotlin/Native Linux application                                                                                   |
 | [`macos/app`](native-app.md)                         | A Kotlin/Native macOS application                                                                                   |
+| [`native/app`](native-app.md)                        | A Kotlin/Native application for the target of a [custom SDK](native-sdk.md)                                         |
 | [`android/app`](android-app.md)                      | An Android application                                                                                              |
 | [`ios/app`](ios-app.md)                              | An iOS application                                                                                                  |
 | [`js/app`](js-app.md)                                | A JavaScript application using the Kotlin/JS technology                                                             |
 | [`wasm-js/app`](wasm-js-app.md)                      | A WebAssembly application with browser APIs                                                                         |
 | [`wasm-wasi/app`](wasm-wasi-app.md)                  | A WebAssembly application with WASI APIs                                                                            |
+| [`native/sdk`](native-sdk.md)                        | A custom Kotlin/Native SDK, to compile for targets that are not built into the Kotlin/Native compiler               |
 | [`jvm/amper-plugin`](../plugins/topics/structure.md) | A [Kotlin Toolchain plugin](../plugins/overview.md), to extend the Kotlin Toolchain build with custom functionality |
