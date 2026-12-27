@@ -80,7 +80,7 @@ internal fun tryReadMinimalModule(
         return null
     }
 
-    if (minimalModule.product.platforms.isEmpty()) {
+    if (minimalModule.product.type.hasPlatforms && minimalModule.product.platforms.isEmpty()) {
         problemReporter.reportBundleError(
             source = minimalModule.product.platformsDelegate.asBuildProblemSource(),
             diagnosticId = FrontendDiagnosticId.ProductPlatformsShouldNotBeEmpty,
@@ -103,6 +103,17 @@ private fun ProblemReporter.reportUnsupportedPlatform(
     unsupportedPlatform: TraceableValue<Platform>,
     productType: ProductType,
 ) {
+    if (!productType.hasPlatforms) {
+        reportBundleError(
+            source = unsupportedPlatform.trace.asBuildProblemSource(),
+            diagnosticId = FrontendDiagnosticId.ProductTypeDoesNotSupportPlatform,
+            messageKey = "product.type.does.not.support.platforms",
+            productType.schemaValue,
+            unsupportedPlatform.value.pretty,
+            problemType = BuildProblemType.InconsistentConfiguration,
+        )
+        return
+    }
     reportBundleError(
         source = unsupportedPlatform.trace.asBuildProblemSource(),
         diagnosticId = FrontendDiagnosticId.ProductTypeDoesNotSupportPlatform,

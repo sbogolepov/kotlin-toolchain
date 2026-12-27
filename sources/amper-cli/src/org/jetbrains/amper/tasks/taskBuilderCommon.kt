@@ -281,7 +281,8 @@ private fun ModuleSequenceCtx.tasksWithPlatformSpecificPublishablesFor(platform:
         Platform.ANDROID_NATIVE_ARM32,
         Platform.ANDROID_NATIVE_ARM64,
         Platform.ANDROID_NATIVE_X64,
-        Platform.ANDROID_NATIVE_X86 -> {
+        Platform.ANDROID_NATIVE_X86,
+        Platform.CUSTOM_SDK -> {
             add(NativeCompileKlibTask.Name(Compilation(module, platform, isTest = false, BuildType.Release)))
             add(NativeCInteropGenerateKlibTask.Name(Compilation(module, platform)))
         }

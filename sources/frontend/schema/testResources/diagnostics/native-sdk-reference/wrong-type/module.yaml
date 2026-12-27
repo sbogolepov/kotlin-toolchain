@@ -1,0 +1,5 @@
+product: native/app
+
+settings:
+  native:
+    sdk: <![Error] Module `lib` can't be used as a Kotlin/Native SDK, because its product type is `jvm/lib`. Expected a module of type `native/sdk`!>./lib<!>

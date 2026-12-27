@@ -1,0 +1,24 @@
+Fragments:
+  common
+    External dependencies:
+    Src folders:
+      src
+    Fragment dependencies:
+    Settings: {
+    }
+
+  commonTest
+    External dependencies:
+    Src folders:
+      test
+    Fragment dependencies:
+      common (FRIEND)
+    Settings: {
+    }
+
+Artifacts:
+Repositories for resolution:
+  - id: mavenCentral
+    url: https://cache-redirector.jetbrains.com/kotlin/repo1.maven.org/maven2
+  - id: mavenGoogle
+    url: https://maven.google.com

@@ -1,0 +1,5 @@
+product: native/app
+
+settings:
+  native:
+    sdk: com.example:my-native-sdk:1.0

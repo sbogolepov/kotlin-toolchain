@@ -4,6 +4,7 @@
 
 package org.jetbrains.amper.frontend
 
+import org.jetbrains.amper.frontend.schema.UnscopedModuleDependency
 import java.nio.file.Path
 
 /**
@@ -41,3 +42,12 @@ interface Model {
      */
     fun getModuleByNameOrNull(name: String): AmperModule?
 }
+
+/**
+ * Returns the module from the [nativeSdkReference] of the given [module], or null if there is no reference, no such
+ * module in the project, or the reference is to a published SDK.
+ */
+fun Model.findNativeSdkOf(module: AmperModule): AmperModule? =
+    (module.nativeSdkReference as? UnscopedModuleDependency)?.let { sdk ->
+        modules.find { it.source.moduleDir == sdk.path }
+    }

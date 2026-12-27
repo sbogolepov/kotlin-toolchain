@@ -176,6 +176,7 @@ Fragments:
         version: <default> 1.18.48
       }
       native: <default> null
+      nativeSdk: <default> null
       publishing: <default> {
         artifactId: <default> null
         checksums: <default> [
@@ -394,6 +395,7 @@ Fragments:
         version: <default> 1.18.48
       }
       native: <default> null
+      nativeSdk: <default> null
       publishing: <default> {
         artifactId: <default> null
         checksums: <default> [

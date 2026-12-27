@@ -8,6 +8,7 @@ val AomModelDiagnosticFactories: List<AomModelDiagnosticFactory> = listOf(
     JvmReleaseLowerThanDependencies,
     LocalSwiftPackageOutsideProjectFactory,
     ModuleDependencyLoopFactory,
+    NativeSdkReferenceFactory,
     PublishingSettingsMissingInDependencies,
     ComposeHotReloadVersionConflictFactory,
 )

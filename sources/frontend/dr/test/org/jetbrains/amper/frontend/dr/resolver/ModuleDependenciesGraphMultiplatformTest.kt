@@ -8,6 +8,7 @@ import org.jetbrains.amper.dependency.resolution.DependencyNode
 import org.jetbrains.amper.dependency.resolution.MavenDependencyNode
 import org.jetbrains.amper.dependency.resolution.ResolutionScope
 import org.jetbrains.amper.frontend.schema.DefaultVersions
+import org.jetbrains.amper.frontend.schema.ProductType
 import org.jetbrains.amper.test.dr.toMavenCoordinates
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.TestInfo
@@ -57,6 +58,16 @@ class ModuleDependenciesGraphMultiplatformTest : BaseModuleDrTest() {
             testInfo,
             testFragmentDeps
         )
+    }
+
+    @Test
+    fun `test sync module without platforms`() = runModuleDependenciesTest {
+        val aom = getTestProjectModel("native-sdk", testDataRoot)
+        assertEquals([ProductType.NATIVE_SDK], aom.modules.map { it.type })
+
+        val graph = doTest(aom, resolutionInput = ideSyncTestResolutionInput, filter = ideSyncModuleResolutionFilter)
+
+        assertEquals(emptyList(), graph.children.flatMap { it.children }.map { it.toString() })
     }
 
     @Test

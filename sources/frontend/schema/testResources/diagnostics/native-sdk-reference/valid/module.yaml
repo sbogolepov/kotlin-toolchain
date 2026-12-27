@@ -1,0 +1,9 @@
+product: native/app
+
+dependencies:
+  - ./portable
+
+settings:
+  native:
+    sdk: ./sdk
+    entryPoint: com.example.main

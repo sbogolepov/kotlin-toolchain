@@ -1,0 +1,36 @@
+Fragments:
+  common
+    External dependencies:
+    Src folders:
+      src
+    Fragment dependencies:
+    Settings: {
+      nativeSdk: {
+        tests: {
+          executor: {{ testResources/ }}tests/run.sh
+          expectedFailures: {{ testResources/ }}tests/expected-failures.tsv
+        }
+      }
+    }
+
+  commonTest
+    External dependencies:
+    Src folders:
+      test
+    Fragment dependencies:
+      common (FRIEND)
+    Settings: {
+      nativeSdk: {
+        tests: {
+          executor: {{ testResources/ }}tests/run.sh
+          expectedFailures: {{ testResources/ }}tests/expected-failures.tsv
+        }
+      }
+    }
+
+Artifacts:
+Repositories for resolution:
+  - id: mavenCentral
+    url: https://cache-redirector.jetbrains.com/kotlin/repo1.maven.org/maven2
+  - id: mavenGoogle
+    url: https://maven.google.com

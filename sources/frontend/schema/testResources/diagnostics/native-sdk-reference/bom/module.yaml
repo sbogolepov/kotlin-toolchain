@@ -1,0 +1,6 @@
+product: native/app
+
+settings:
+  native:
+    sdk:
+      <![Error] A BOM can't be used as a Kotlin/Native SDK. Specify the path to a module of type `native/sdk`, or the Maven coordinates of a published SDK!>bom: com.example:my-bom:1.0<!>

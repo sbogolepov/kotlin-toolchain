@@ -1,0 +1,3 @@
+product:
+  type: native/sdk
+  platforms: [ <![Error] Product type `native/sdk` does not support platforms, because it is not built for any of the platforms known to the Kotlin Toolchain. Please remove `linuxX64`.!>linuxX64<!> ]

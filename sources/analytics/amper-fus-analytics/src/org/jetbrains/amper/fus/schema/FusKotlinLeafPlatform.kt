@@ -37,4 +37,6 @@ enum class FusKotlinLeafPlatform(override val fusId: String) : FusEnum<FusKotlin
     AndroidNativeArm64("android_native_arm64"),
     AndroidNativeX64("android_native_x64"),
     AndroidNativeX86("android_native_x86"),
+
+    CustomSdk("custom_sdk"),
 }

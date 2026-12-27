@@ -61,7 +61,10 @@ enum class ResolutionPlatform(
     ANDROID_ARM32(PlatformType.NATIVE),
     ANDROID_ARM64(PlatformType.NATIVE),
     ANDROID_X64(PlatformType.NATIVE),
-    ANDROID_X86(PlatformType.NATIVE);
+    ANDROID_X86(PlatformType.NATIVE),
+
+    // Targets of custom Kotlin/Native SDKs
+    CUSTOM_SDK(PlatformType.NATIVE);
 
     val nativeTarget: String? = if (type == PlatformType.NATIVE) name.lowercase() else null
     val wasmTarget: String? = if (type == PlatformType.WASM) name.lowercase().substringAfter("_") else null

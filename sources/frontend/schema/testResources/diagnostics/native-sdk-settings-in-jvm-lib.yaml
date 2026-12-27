@@ -1,0 +1,6 @@
+product: jvm/lib
+
+settings:
+  <![Warning] Setting `nativeSdk` cannot be applied to product type `jvm/lib`. Supported product types are: `native/sdk`!>nativeSdk<!>:
+    tests:
+      executor: tests/run.sh

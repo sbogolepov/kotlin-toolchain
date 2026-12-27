@@ -1,0 +1,5 @@
+product: native/app
+
+settings:
+  native:
+    sdk: <![Error] Specify the version of the Kotlin/Native SDK, like `com.example:my-native-sdk:1.0`!>com.example:my-native-sdk<!>

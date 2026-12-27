@@ -1,0 +1,1354 @@
+Fragments:
+  common
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      src
+    Fragment dependencies:
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+  commonTest
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test-annotations-common:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      test
+    Fragment dependencies:
+      common (FRIEND)
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+  customSdk
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      src@customSdk
+    Fragment dependencies:
+      native (REFINE)
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+  customSdkTest
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test-annotations-common:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      test@customSdk
+    Fragment dependencies:
+      nativeTest (REFINE)
+      customSdk (FRIEND)
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+  native
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      src@native
+    Fragment dependencies:
+      common (REFINE)
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+  nativeTest
+    External dependencies:
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-stdlib:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test-annotations-common:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+      MavenDependency(coordinates=org.jetbrains.kotlin:kotlin-test:2.5.0, trace=DefaultTrace, compile=true, runtime=true, exported=false)
+    Src folders:
+      test@native
+    Fragment dependencies:
+      commonTest (REFINE)
+      native (FRIEND)
+    Settings: {
+      android: <default> {
+        abiFilters: <default> [
+        ]
+        applicationId: <default> null
+        buildToolsVersion: <default> 37.0.0
+        compileSdk: <default> {
+          apiLevel: <default> 37
+          minorApiLevel: <default> 2
+          sdkExtension: <default> null
+        }
+        desugaring: <default> {
+          enabled: <default> false
+          library: <default> {
+            artifactId: <default> desugar_jdk_libs
+            classifier: <default> null
+            groupId: <default> com.android.tools
+            packagingType: <default> null
+            version: <default> 2.1.5
+          }
+        }
+        maxSdk: <default> null
+        minSdk: <default> 24
+        namespace: <default> null
+        parcelize: <default> {
+          additionalAnnotations: <default> [
+          ]
+          enabled: <default> false
+        }
+        resourcePackaging: <default> {
+          excludes: <default> [
+          ]
+          merges: <default> [
+          ]
+          pickFirsts: <default> [
+          ]
+        }
+        signing: <default> {
+          enabled: <default> false
+          propertiesFile: <default> keystore.properties
+        }
+        targetSdk: <default> 37
+        versionCode: <default> 1
+        versionName: <default> unspecified
+      }
+      compose: <default> {
+        enabled: <default> false
+        experimental: <default> {
+          hotReload: <default> {
+            version: <default> 1.3.0
+          }
+        }
+        resources: <default> {
+          exposedAccessors: <default> false
+          nameOfResClass: <default> Res
+          packageName: <default> 
+        }
+        version: <default> 1.13.0
+      }
+      java: <default> {
+        annotationProcessing: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+        }
+        compileIncrementally: <default> false
+        freeCompilerArgs: <default> [
+        ]
+      }
+      junit: <default> junit-5
+      jvm: <default> {
+        jdk: <default> {
+          acknowledgedLicenses: <default> [
+          ]
+          distributions: <default> null
+          selectionMode: <default> auto
+          version: <default> 25
+        }
+        mainClass: <default> null
+        release: <default> 25
+        runtimeClasspathMode: <default> jars
+        storeParameterNames: <default> false
+        test: <default> {
+          extraEnvironment: <default> {
+          }
+          freeJvmArgs: <default> [
+          ]
+          junitPlatformVersion: <default> 6.1.3
+          systemProperties: <default> {
+          }
+        }
+      }
+      kotlin: <default> {
+        allOpen: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          presets: <default> null
+        }
+        allWarningsAsErrors: <default> false
+        apiVersion: <default> null
+        compileIncrementally: <default> true
+        compilerPlugins: <default> [
+        ]
+        dataframe: <default> {
+          enabled: <default> false
+          version: <default> 1.0.0-rc02
+        }
+        debug: <default> null
+        explicitApi: <default> disable
+        freeCompilerArgs: <default> null
+        jsPlainObjects: <default> {
+          enabled: <default> false
+        }
+        ksp: <default> {
+          processorOptions: <default> {
+          }
+          processors: <default> [
+          ]
+          version: <default> 2.3.14
+        }
+        languageFeatures: <default> null
+        languageVersion: <default> null
+        linkerOptions: <default> null
+        noArg: <default> {
+          annotations: <default> null
+          enabled: <default> false
+          invokeInitializers: <default> false
+          presets: <default> null
+        }
+        optIns: <default> null
+        optimization: <default> null
+        powerAssert: <default> {
+          enabled: <default> false
+          functions: <default> [
+            - kotlin.assert
+          ]
+        }
+        progressiveMode: <default> false
+        rpc: <default> {
+          annotationTypeSafetyEnabled: <default> true
+          applyBom: <default> true
+          enabled: <default> false
+          version: <default> 0.10.4
+        }
+        serialization: <default> {
+          enabled: <default> false
+          format: <default> null
+          version: <default> 1.13.0
+        }
+        suppressWarnings: <default> false
+        verbose: <default> false
+        version: <default> 2.5.0
+      }
+      ktor: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        openApi: <default> {
+          codeInference: <default> true
+          enabled: <default> false
+          onlyCommented: <default> false
+        }
+        version: <default> 3.6.2
+      }
+      lombok: <default> {
+        enabled: <default> false
+        version: <default> 1.18.48
+      }
+      native: {
+        entryPoint: <default> null
+        executor: <default> null
+        sdk: {
+          path: {{ testResources/ }}native-app-sdk
+        }
+      }
+      nativeSdk: <default> null
+      publishing: <default> {
+        artifactId: <default> null
+        checksums: <default> [
+          - md5
+          - sha1
+        ]
+        enabled: <default> false
+        group: <default> null
+        mavenCentral: <default> {
+          enabled: <default> false
+          notifyKlibsIo: <default> false
+          publishingMode: <default> manual
+        }
+        name: <default> null
+        pom: <default> {
+          description: <default> null
+          developers: <default> [
+          ]
+          licenses: <default> [
+          ]
+          name: <default> null
+          scm: <default> {
+            connection: <default> null
+            developerConnection: <default> null
+            url: <default> null
+          }
+          url: <default> null
+        }
+        publishSources: <default> false
+        signArtifacts: <default> false
+        version: <default> null
+      }
+      springBoot: <default> {
+        applyBom: <default> true
+        enabled: <default> false
+        version: <default> 4.1.1
+      }
+    }
+
+Artifacts:
+  isTest: false
+  [customSdk]
+    Fragments:
+      customSdk
+  isTest: true
+  [customSdk]
+    Fragments:
+      customSdkTest
+Repositories for resolution:
+  - id: mavenCentral
+    url: https://cache-redirector.jetbrains.com/kotlin/repo1.maven.org/maven2
+  - id: mavenGoogle
+    url: https://maven.google.com

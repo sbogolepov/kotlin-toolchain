@@ -1,0 +1,7 @@
+product: native/sdk
+
+settings:
+  nativeSdk:
+    tests:
+      executor: tests/run.sh
+      expectedFailures: tests/expected-failures.tsv

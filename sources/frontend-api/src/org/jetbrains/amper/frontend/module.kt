@@ -18,6 +18,7 @@ import org.jetbrains.amper.frontend.schema.MavenPluginSettings
 import org.jetbrains.amper.frontend.schema.Module
 import org.jetbrains.amper.frontend.schema.ProductType
 import org.jetbrains.amper.frontend.schema.PublishingSettings
+import org.jetbrains.amper.frontend.schema.UnscopedDependency
 import java.nio.file.Path
 import kotlin.io.path.div
 
@@ -241,6 +242,16 @@ fun AmperModule.isArtifactSigningEnabled() = publishingSettings.signArtifacts
  */
 // We don't have to go through all fragments, the Kotlin version is platform-agnostic.
 val AmperModule.kotlinVersion: KotlinVersion get() = fragments.first { !it.isTest }.settings.kotlin.version
+
+/**
+ * The reference to the custom Kotlin/Native SDK that this module is built with, or null if this module is not built for
+ * custom SDKs or works with any of them.
+ *
+ * It's either a module of the project (see [findNativeSdkOf]), or a published SDK.
+ */
+// Only the leaf fragment matters, because the setting is specific to this platform.
+val AmperModule.nativeSdkReference: UnscopedDependency?
+    get() = leafFragments.find { it.platform == Platform.CUSTOM_SDK && !it.isTest }?.settings?.native?.sdk
 
 /**
  * Returns the JVM settings for this module's production code.

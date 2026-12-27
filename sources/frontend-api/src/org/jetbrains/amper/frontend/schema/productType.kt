@@ -115,6 +115,13 @@ enum class ProductType(
         defaultPlatforms = setOf(Platform.MINGW_X64),
     ),
 
+    @SchemaDoc("A native application for the target of a custom Kotlin/Native SDK")
+    NATIVE_APP(
+        "native/app",
+        supportedPlatforms = setOf(Platform.CUSTOM_SDK),
+        defaultPlatforms = setOf(Platform.CUSTOM_SDK),
+    ),
+
     @SchemaDoc("A WebAssembly application with browser APIs")
     WASM_JS_APP(
         "wasm-js/app",
@@ -134,10 +141,26 @@ enum class ProductType(
         "js/app",
         supportedPlatforms = setOf(Platform.JS),
         defaultPlatforms = setOf(Platform.JS),
+    ),
+
+    @SchemaDoc("A custom Kotlin/Native SDK, which adds support for a target that is not built into the Kotlin/Native compiler")
+    NATIVE_SDK(
+        "native/sdk",
+        // The target is described by the SDK itself, and is not one of the platforms we know about.
+        supportedPlatforms = [],
+        defaultPlatforms = [],
+        supportsFragmentBamboos = false,
     ),;
 
+    /**
+     * Whether modules of this type are built for specific [Platform]s.
+     *
+     * If false, the modules have no leaf platforms, and a single main/test pair of fragments that holds the settings.
+     */
+    val hasPlatforms: Boolean get() = supportedPlatforms.isNotEmpty()
+
     fun isLibrary() = this == KMP_LIB || this == JVM_AMPER_PLUGIN || this == JVM_LIB
-    fun isApplication() = !isLibrary()
+    fun isApplication() = !isLibrary() && this != NATIVE_SDK
     override fun toString() = value
     override val schemaValue: String = value
 

@@ -76,7 +76,7 @@ fun Module.buildFragmentSeeds(): Set<FragmentSeed> {
         if (aliasesSource != null) {
             problemReporter.reportMessage(AliasesAreNotSupportedInSinglePlatformModule(aliasesSource))
         }
-        return prunedBambooSeeds()
+        return if (product.type.hasPlatforms) prunedBambooSeeds() else [platformlessSeed()]
     }
 
     val aliases2leaves = mapAliasesToLeaves(declaredAliases, product)
@@ -111,6 +111,11 @@ fun Module.buildFragmentSeeds(): Set<FragmentSeed> {
 
     return resultSeeds.apply { adjustSeedsDependencies() }
 }
+
+/**
+ * The only seed of the modules that are not built for any specific [Platform].
+ */
+private fun platformlessSeed() = FragmentSeed(platforms = [], modifier = "", naturalHierarchyPlatform = Platform.COMMON)
 
 /**
  * Utility convenience comparator for [FragmentSeed] that follows dependency semantics.

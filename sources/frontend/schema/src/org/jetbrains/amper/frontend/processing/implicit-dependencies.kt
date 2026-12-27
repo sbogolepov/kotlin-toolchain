@@ -160,6 +160,10 @@ private fun Fragment.allExternalMavenDependencies() = ancestralPath()
     .filterIsInstance<MavenDependencyBase>()
 
 private fun Fragment.calculateImplicitDependencies(): List<MavenDependencyBase> = buildList {
+    if (platforms.isEmpty()) {
+        // There is no Kotlin code to compile against these dependencies
+        return []
+    }
     val kotlinVersion = settings.kotlin.versionDelegate.asTraceableString()
     add(kotlinDependencyOf("kotlin-stdlib", kotlinVersion, DefaultTrace))
 

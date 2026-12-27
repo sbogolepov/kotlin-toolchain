@@ -49,6 +49,11 @@ class ProductDiagnosticsTest : FrontendTestCaseBase(Path("testResources") / "dia
     }
 
     @Test
+    fun `native sdk with platforms`() {
+        diagnosticsTest("native-sdk-with-platforms")
+    }
+
+    @Test
     fun `product without type`() {
         diagnosticsTest("product-without-type")
     }

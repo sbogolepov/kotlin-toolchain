@@ -67,6 +67,11 @@ enum class Platform(
     ANDROID_NATIVE_ARM64(ANDROID_NATIVE, isLeaf = true),
     ANDROID_NATIVE_X64(ANDROID_NATIVE, isLeaf = true),
     ANDROID_NATIVE_X86(ANDROID_NATIVE, isLeaf = true),
+
+    /**
+     * Any target that is not built into the Kotlin/Native compiler, and is described by a custom Kotlin/Native SDK.
+     */
+    CUSTOM_SDK(NATIVE, isLeaf = true),
     ;
 
     // TODO Copy pasted. Check why NoSuchMethodError arises when using outer method.

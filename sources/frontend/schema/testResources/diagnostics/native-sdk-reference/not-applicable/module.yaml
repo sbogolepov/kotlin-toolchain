@@ -1,0 +1,6 @@
+product: linux/app
+
+settings:
+  native:
+    <![Warning] Setting `sdk` doesn't have any effect on platforms `linuxX64` or `linuxArm64`. It only applies to `customSdk`!>sdk<!>: ./sdk
+    entryPoint: com.example.main

@@ -42,4 +42,14 @@ internal class ProductsTest : FrontendTestCaseBase(Path("testResources") / "prod
     fun `product app with non default platforms`() {
         aomTest("product-app-with-non-default-platforms")
     }
+
+    @Test
+    fun `product native sdk`() {
+        aomTest("product-native-sdk")
+    }
+
+    @Test
+    fun `product native sdk with tests`() {
+        aomTest("product-native-sdk-with-tests")
+    }
 }

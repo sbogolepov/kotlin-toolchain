@@ -63,10 +63,22 @@ class Settings : SchemaNode() {
     @PlatformAgnostic
     val publishing: PublishingSettings by nested()
 
-    @SchemaDoc("Native applications settings")
+    @SchemaDoc("Kotlin/Native settings")
     @PlatformSpecific(Platform.NATIVE)
-    @ProductTypeSpecific(ProductType.MACOS_APP, ProductType.LINUX_APP, ProductType.WINDOWS_APP)
+    @ProductTypeSpecific(
+        ProductType.MACOS_APP,
+        ProductType.LINUX_APP,
+        ProductType.WINDOWS_APP,
+        ProductType.NATIVE_APP,
+        ProductType.KMP_LIB,
+    )
     val native by nullableValue<NativeSettings>()
+
+    @SchemaDoc("Settings of custom Kotlin/Native SDKs. " +
+            "Read more about [Kotlin/Native SDKs]($userGuideUrl/product-types/native-sdk/)")
+    @PlatformAgnostic
+    @ProductTypeSpecific(ProductType.NATIVE_SDK)
+    val nativeSdk by nullableValue<NativeSdkSettings>()
 
     @PlatformAgnostic // Versions must be aligned for module-wide DR; compiler plugins must be aligned for common code
     @SchemaDoc("Ktor server settings")
@@ -150,8 +162,47 @@ class NativeSettings : SchemaNode() {
 
     // TODO other options from NativeApplicationPart
     @SchemaDoc("The fully-qualified name of the application's entry point function")
+    @ProductTypeSpecific(
+        ProductType.MACOS_APP,
+        ProductType.LINUX_APP,
+        ProductType.WINDOWS_APP,
+        ProductType.NATIVE_APP,
+    )
     @NotBlank
     val entryPoint by nullableValue<String>()
+
+    @SchemaDoc("The custom Kotlin/Native SDK to build this module with: the path to a module of type `native/sdk`, " +
+            "or the Maven coordinates of a published SDK. " +
+            "A library without this setting works with any SDK, but can't use the libraries of the SDK. " +
+            "Read more about [Kotlin/Native SDKs]($userGuideUrl/product-types/native-sdk/)")
+    @PlatformSpecific(Platform.CUSTOM_SDK)
+    val sdk by nullableValue<UnscopedDependency>()
+
+    @SchemaDoc("The executable file that runs the programs and tests of this module, for example in an emulator or on " +
+            "a device. It gets the path to the program as the first argument, followed by the arguments of the " +
+            "program. By default, `settings.nativeSdk.tests.executor` of the module of the SDK is used. " +
+            "If the SDK is published, or doesn't specify this file, the programs are run directly")
+    @PlatformSpecific(Platform.CUSTOM_SDK)
+    val executor by nullableValue<Path>()
+}
+
+class NativeSdkSettings : SchemaNode() {
+
+    @SchemaDoc("Configures how the tests of the Kotlin/Native compiler are run with the SDK by the `test` command")
+    val tests: NativeSdkTestsSettings by nested()
+}
+
+class NativeSdkTestsSettings : SchemaNode() {
+
+    @SchemaDoc("The executable file that runs the compiled tests, for example in an emulator or on a device. " +
+            "It gets the path to the compiled test as the first argument, followed by the arguments of this test. " +
+            "If not specified, the tests are only compiled. " +
+            "This file also runs the applications that are built with the SDK, and their tests")
+    val executor by nullableValue<Path>()
+
+    @SchemaDoc("The TSV file with the tests that are known to fail with the SDK. Such failures are not reported, but " +
+            "the tests that unexpectedly pass are")
+    val expectedFailures by nullableValue<Path>()
 }
 
 class KtorSettings: SchemaNode() {

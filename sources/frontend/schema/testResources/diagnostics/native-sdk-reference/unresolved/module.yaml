@@ -1,0 +1,5 @@
+product: native/app
+
+settings:
+  native:
+    sdk: <![Error] Cannot find module file in `//unresolved/sdk`!>./sdk<!>

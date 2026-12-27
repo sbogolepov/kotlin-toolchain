@@ -18,6 +18,11 @@ class DefaultsTest : FrontendTestCaseBase(Path("testResources") / "parser" / "de
     @EnumSource(ProductType::class, mode = EnumSource.Mode.EXCLUDE)
     fun `test defaults for product type`(productType: ProductType) {
         val testDataFile = productType.value.replace('/', '-')
-        aomTest(testDataFile, printDefaults = true)
+        aomTest(
+            testDataFile,
+            printDefaults = true,
+            // These applications can't be built without an SDK
+            additionalFiles = if (productType == ProductType.NATIVE_APP) ["native-app-sdk/module.yaml"] else [],
+        )
     }
 }

@@ -32,6 +32,7 @@ fun Platform.toResolutionPlatform() : ResolutionPlatform? = when(this) {
     Platform.ANDROID_NATIVE_ARM64 -> ResolutionPlatform.ANDROID_ARM64
     Platform.ANDROID_NATIVE_X64 -> ResolutionPlatform.ANDROID_X64
     Platform.ANDROID_NATIVE_X86 -> ResolutionPlatform.ANDROID_X86
+    Platform.CUSTOM_SDK -> ResolutionPlatform.CUSTOM_SDK
 
     // DR cannot be run for non-leaf platforms
     Platform.COMMON,
@@ -72,6 +73,7 @@ fun ResolutionPlatform.toPlatform() : Platform = when(this) {
     ResolutionPlatform.ANDROID_ARM64 -> Platform.ANDROID_NATIVE_ARM64
     ResolutionPlatform.ANDROID_X64 -> Platform.ANDROID_NATIVE_X64
     ResolutionPlatform.ANDROID_X86 -> Platform.ANDROID_NATIVE_X86
+    ResolutionPlatform.CUSTOM_SDK -> Platform.CUSTOM_SDK
 
     ResolutionPlatform.COMMON -> Platform.COMMON
 }

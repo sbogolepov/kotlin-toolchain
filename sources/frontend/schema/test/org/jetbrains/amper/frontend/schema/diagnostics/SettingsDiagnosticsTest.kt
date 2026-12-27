@@ -34,6 +34,11 @@ class SettingsDiagnosticsTest : FrontendTestCaseBase(Path("testResources") / "di
     }
 
     @Test
+    fun `native sdk settings in jvm lib`() {
+        diagnosticsTest("native-sdk-settings-in-jvm-lib")
+    }
+
+    @Test
     fun `setting main class with lib`() {
         diagnosticsTest("setting-main-class-with-lib")
     }

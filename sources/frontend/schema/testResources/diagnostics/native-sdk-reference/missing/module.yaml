@@ -1,0 +1,1 @@
+product: <![Error] Product type `native/app` requires a Kotlin/Native SDK. Specify a module of type `native/sdk` or a published SDK in `settings.native.sdk`!>native/app<!>

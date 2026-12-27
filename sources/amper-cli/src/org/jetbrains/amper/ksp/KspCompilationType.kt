@@ -51,7 +51,8 @@ enum class KspCompilationType(val kspMainClassFqn: String) {
             Platform.ANDROID_NATIVE_ARM32,
             Platform.ANDROID_NATIVE_ARM64,
             Platform.ANDROID_NATIVE_X64,
-            Platform.ANDROID_NATIVE_X86 -> Native
+            Platform.ANDROID_NATIVE_X86,
+            Platform.CUSTOM_SDK -> Native
         }
     }
 }

@@ -14,6 +14,8 @@ enum class FusKtcProductType(override val fusId: String) : FusEnum<FusKtcProduct
     KmpLib("kmp/lib"),
     LinuxApp("linux/app"),
     MacOSApp("macos/app"),
+    NativeApp("native/app"),
+    NativeSdk("native/sdk"),
     WasmJSApp("wasm-js/app"),
     WasmWasiApp("wasm-wasi/app"),
     WindowsApp("windows/app"),

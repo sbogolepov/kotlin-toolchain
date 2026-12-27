@@ -68,6 +68,8 @@ private fun Platform.isRunnableFrom(system: SystemInfo): Boolean = when (this) {
     Platform.WASM_WASI,
     Platform.ANDROID,
         -> true // system-independent, always runnable
+    Platform.CUSTOM_SDK,
+        -> true // depends on the SDK, which can also provide an emulator
     Platform.ANDROID_NATIVE_ARM32,
     Platform.ANDROID_NATIVE_ARM64,
     Platform.ANDROID_NATIVE_X64,

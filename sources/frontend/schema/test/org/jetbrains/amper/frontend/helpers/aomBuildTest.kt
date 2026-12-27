@@ -7,6 +7,7 @@ package org.jetbrains.amper.frontend.helpers
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.amper.frontend.aomBuilder.doReadProjectModel
 import org.jetbrains.amper.system.info.SystemInfo
+import kotlin.io.path.div
 import kotlin.test.assertNotNull
 
 fun FrontendTestCaseBase.aomTest(
@@ -14,8 +15,9 @@ fun FrontendTestCaseBase.aomTest(
     systemInfo: SystemInfo = SystemInfo.CurrentHost,
     expectedError: String? = null,
     printDefaults: Boolean = false,
+    additionalFiles: List<String> = [],
     adjustCtx: TestProjectContext.() -> Unit = {},
-) = BuildAomTestRun(caseName, this, systemInfo, expectedError, printDefaults, adjustCtx).doTest()
+) = BuildAomTestRun(caseName, this, systemInfo, expectedError, printDefaults, additionalFiles, adjustCtx).doTest()
 
 private class BuildAomTestRun(
     caseName: String,
@@ -23,12 +25,15 @@ private class BuildAomTestRun(
     private val systemInfo: SystemInfo,
     private val expectedError: String? = null,
     private val printDefaults: Boolean,
+    private val additionalPaths: List<String>,
     private val adjustCtx: TestProjectContext.() -> Unit = {},
 ) : FrontendTest(caseName, testCase) {
 
     override fun getInputContent(): String {
         // Read module.
-        val fioCtx = projectContext.apply(adjustCtx)
+        val fioCtx = projectContext
+            .copy(amperModuleFiles = [inputPath] + additionalPaths.map { goldenFilesDir / it })
+            .apply(adjustCtx)
         val module = with(problemReporter) {
             runBlocking {
                 fioCtx.doReadProjectModel(

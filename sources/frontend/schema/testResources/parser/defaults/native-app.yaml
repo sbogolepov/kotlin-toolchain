@@ -1,0 +1,5 @@
+product: native/app
+
+settings:
+  native:
+    sdk: ./native-app-sdk

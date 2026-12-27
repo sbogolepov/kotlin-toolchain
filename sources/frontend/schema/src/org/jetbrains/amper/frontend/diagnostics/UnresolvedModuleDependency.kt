@@ -54,8 +54,9 @@ class UnresolvedModuleDependency(
 
     @UsedInIdePlugin
     val possibleCorrectPathString: String? = possibleCorrectPath?.formatModulePath()
-
-    private fun Path.formatModulePath(): String {
-        return "//" + normalize().invariantSeparatorsPathString
-    }
 }
+
+/**
+ * Formats this path, which is relative to the root of the project, the same way as in dependencies on modules.
+ */
+internal fun Path.formatModulePath(): String = "//" + normalize().invariantSeparatorsPathString

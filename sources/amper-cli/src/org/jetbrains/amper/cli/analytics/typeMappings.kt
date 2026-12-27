@@ -51,6 +51,7 @@ internal fun Platform.toFusPlatform(): FusKotlinLeafPlatform = when (this) {
     Platform.ANDROID_NATIVE_ARM64 -> FusKotlinLeafPlatform.AndroidNativeArm64
     Platform.ANDROID_NATIVE_X64 -> FusKotlinLeafPlatform.AndroidNativeX64
     Platform.ANDROID_NATIVE_X86 -> FusKotlinLeafPlatform.AndroidNativeX86
+    Platform.CUSTOM_SDK -> FusKotlinLeafPlatform.CustomSdk
 }
 
 internal fun ProductType.toFusKtcProductType(): FusKtcProductType = when (this) {
@@ -64,9 +65,11 @@ internal fun ProductType.toFusKtcProductType(): FusKtcProductType = when (this) 
     ProductType.MACOS_APP -> FusKtcProductType.MacOSApp
     ProductType.LINUX_APP -> FusKtcProductType.LinuxApp
     ProductType.WINDOWS_APP -> FusKtcProductType.WindowsApp
+    ProductType.NATIVE_APP -> FusKtcProductType.NativeApp
     ProductType.WASM_JS_APP -> FusKtcProductType.WasmJSApp
     ProductType.WASM_WASI_APP -> FusKtcProductType.WasmWasiApp
     ProductType.JS_APP -> FusKtcProductType.JSApp
+    ProductType.NATIVE_SDK -> FusKtcProductType.NativeSdk
 }
 
 internal fun BuildType.toFusBuildType(): FusBuildType = when (this) {

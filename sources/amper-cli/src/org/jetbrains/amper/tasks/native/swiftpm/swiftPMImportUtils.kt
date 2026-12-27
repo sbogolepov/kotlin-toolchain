@@ -60,7 +60,8 @@ internal val Platform.xcodebuildPlatform: XcodebuildPlatform
         Platform.ANDROID_NATIVE_ARM32,
         Platform.ANDROID_NATIVE_ARM64,
         Platform.ANDROID_NATIVE_X64,
-        Platform.ANDROID_NATIVE_X86 -> error("$this is not a leaf Apple platform")
+        Platform.ANDROID_NATIVE_X86,
+        Platform.CUSTOM_SDK -> error("$this is not a leaf Apple platform")
     }
 
 internal val Platform.clangArch: String
@@ -100,7 +101,8 @@ internal val Platform.clangArch: String
         Platform.ANDROID_NATIVE_ARM32,
         Platform.ANDROID_NATIVE_ARM64,
         Platform.ANDROID_NATIVE_X64,
-        Platform.ANDROID_NATIVE_X86 -> error("$this is not a leaf Apple platform")
+        Platform.ANDROID_NATIVE_X86,
+        Platform.CUSTOM_SDK -> error("$this is not a leaf Apple platform")
     }
 
 internal fun AmperModule.hasDirectSwiftPMDependencies(): Boolean = leafAppleFragments().any { fragment ->

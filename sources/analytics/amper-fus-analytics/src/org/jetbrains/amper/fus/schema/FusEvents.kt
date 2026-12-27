@@ -118,7 +118,7 @@ object FusEvents {
 
     private val CommandGroup = group(
         id = "ktc.command",
-        version = 12,
+        version = 13,
         type = EventLogGroup.Type.COUNTER,
         description = "Command execution events",
     )
@@ -426,7 +426,7 @@ object FusEvents {
 
     private val ProjectCountersGroup = group(
         id = "ktc.project",
-        version = 4,
+        version = 5,
         type = EventLogGroup.Type.COUNTER,
         description = "Project-related events of type COUNTER",
     )
@@ -457,6 +457,7 @@ object FusEvents {
                 "kotlin-multiplatform-app",
                 "kotlin-multiplatform-library",
                 "ktor-server",
+                "native-sdk",
                 "spring-boot-kotlin",
             ],
         ))

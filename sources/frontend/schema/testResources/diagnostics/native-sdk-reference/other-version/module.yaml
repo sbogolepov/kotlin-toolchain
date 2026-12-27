@@ -1,0 +1,7 @@
+product: native/app
+
+settings:
+  kotlin:
+    version: 2.4.10
+  native:
+    sdk: <![Error] Kotlin/Native SDK `sdk` is built for Kotlin `2.4.0`, but this module uses Kotlin `2.4.10`. Use the same `settings.kotlin.version` in both modules!>./sdk<!>
