@@ -78,6 +78,7 @@ modules:
   - sources/libraries/klibs-io-notifier-client
   - sources/libraries/kotlin-archive
   - sources/libraries/kotlin-compiler-messages
+  - sources/libraries/kotlin-native-custom-sdk
   - sources/libraries/kotlin-native-rules
   - sources/libraries/kotlin-project-structure-metadata
   - sources/libraries/kotlin-tooling-metadata

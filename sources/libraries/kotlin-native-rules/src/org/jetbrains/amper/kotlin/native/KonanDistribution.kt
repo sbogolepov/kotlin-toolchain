@@ -26,6 +26,17 @@ value class KonanPlatform(
 )
 
 /**
+ * A revision of the Kotlin repository.
+ */
+data class KotlinRevision(
+    val commitHash: String,
+    /**
+     * Whether the sources had no changes on top of the commit.
+     */
+    val isClean: Boolean,
+)
+
+/**
  * Represents a Kotlin Native distribution and provides type-safe accessors to its directory structure.
  */
 // Conventions from:
@@ -79,13 +90,32 @@ data class KonanDistribution(val homeDir: Path, val kotlinVersion: String) {
      * treat capabilities as "unsupported" when they are not advertised.
      */
     internal val konanProperties: Properties by lazy {
-        val file = homeDir / "konan" / "konan.properties"
-        Properties().apply {
-            if (file.exists()) {
-                file.inputStream().buffered().use { load(it) }
-            }
-        }
+        readProperties(homeDir / "konan" / "konan.properties")
     }
+
+    /**
+     * The version of the compiler from the distribution itself, or null if it's unknown.
+     *
+     * Contrary to [kotlinVersion], it's correct for distributions that are built locally.
+     */
+    fun readCompilerVersion(): String? = konanProperties.getProperty("compilerVersion")
+
+    /**
+     * The revision of the Kotlin repository that this distribution was built from, or null if it's unknown.
+     *
+     * Distributions without this information don't support custom SDKs.
+     */
+    fun readCompilerRevision(): KotlinRevision? {
+        val properties = readProperties(homeDir / "konan" / "compiler.revision")
+        val commitHash = properties.getProperty("revision")?.takeIf { it != "unknown" } ?: return null
+        return KotlinRevision(commitHash = commitHash, isClean = properties.getProperty("clean") == "true")
+    }
+
+    /**
+     * The file that changes every time the compiler is rebuilt from modified sources. It may not exist.
+     */
+    val compilerFingerprintFile: Path
+        get() = homeDir / "konan" / "compiler.fingerprint"
 
     /**
      * The "leaf" non-commonized part of Kotlin/Native platform libraries.
@@ -97,6 +127,15 @@ data class KonanDistribution(val homeDir: Path, val kotlinVersion: String) {
      * represented by the given [CommonizerTarget].
      */
     fun commonizedKlibs(target: CommonizerTarget): List<Path> = (commonizedRoot / target.dirName).listLibraries()
+}
+
+/**
+ * Reads the given properties [file], or returns empty properties if it doesn't exist.
+ */
+private fun readProperties(file: Path): Properties = Properties().apply {
+    if (file.exists()) {
+        file.inputStream().buffered().use { load(it) }
+    }
 }
 
 private fun Path.listLibraries(): List<Path> {

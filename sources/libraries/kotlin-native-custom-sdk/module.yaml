@@ -1,0 +1,26 @@
+product: jvm/lib
+
+description: |
+  Builds custom Kotlin/Native SDKs, which add targets that are not built into the Kotlin/Native compiler.
+
+  The actual SDK builder is part of the Kotlin repository. This library gets the sources of the right Kotlin revision
+  and runs the builder with a prebuilt Kotlin/Native distribution.
+
+apply:
+  - //sources/common.module-template.yaml
+
+dependencies:
+  - //sources/libraries/async-processes: exported # process output listeners are in the API
+  - //sources/libraries/stdlib-extended
+  - //sources/libraries/system-info: exported
+  - $kotlin.serialization.json
+  - $libs.apacheCommons.compress
+  - $libs.kotlinx.coroutines.core
+  - $libs.xmlutil.serialization
+
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+
+settings:
+  kotlin:
+    serialization: enabled
