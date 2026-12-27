@@ -27,6 +27,7 @@ import org.jetbrains.amper.tasks.jvm.JvmCompileTask
 import org.jetbrains.amper.tasks.jvm.JvmRuntimeClasspathTask
 import org.jetbrains.amper.tasks.jvm.ProvideJdkTask
 import org.jetbrains.amper.tasks.native.ProvideKotlinNativeCompilerTask
+import org.jetbrains.amper.tasks.native.sdk.nativeCompilerTaskName
 import org.jetbrains.amper.util.BuildType
 
 fun ProjectTasksBuilder.setupKspTasks(moduleDependenciesMap: Map<AmperModule, ModuleDependencies>) {
@@ -133,7 +134,7 @@ fun ProjectTasksBuilder.setupKspTasks(moduleDependenciesMap: Map<AmperModule, Mo
                     jdkDependency = dependOn(ProvideJdkTask.Name(fragments.first().settings.jvm.jdk)),
                     processorClasspathDependency = dependOn(processorClasspathTaskName),
                     nativeCompilerDependency = if (platform.isDescendantOf(Platform.NATIVE)) {
-                        dependOn(ProvideKotlinNativeCompilerTask.Name(module.kotlinVersion))
+                        dependOn(nativeCompilerTaskName(module, platform))
                     } else null,
                     classpathElements = classpathElements,
                     compilationDependencies = compilationDependencies,

@@ -44,6 +44,8 @@ import org.jetbrains.amper.tasks.artifacts.KotlinJavaSourceDirArtifact
 import org.jetbrains.amper.tasks.artifacts.Selectors
 import org.jetbrains.amper.tasks.artifacts.api.Quantifier
 import org.jetbrains.amper.tasks.identificationPhrase
+import org.jetbrains.amper.tasks.native.sdk.NativeSdkResult
+import org.jetbrains.amper.tasks.native.sdk.nativeSdkInputs
 import org.jetbrains.amper.util.BuildType
 import org.slf4j.LoggerFactory
 import java.nio.file.Path
@@ -65,6 +67,7 @@ internal class NativeCompileKlibTask(
     private val terminal: Terminal,
     private val compilerPluginsDependency: TaskDependency<DownloadCompilerPluginsTask.Result>,
     private val nativeCompilerDependency: TaskDependency<ProvideKotlinNativeCompilerTask.Result>,
+    private val nativeSdkDependency: TaskDependency<NativeSdkResult>?,
     private val externalDependencies: TaskDependency<ResolveExternalDependenciesTask.Result>,
     private val compileDependencies: List<TaskDependency<Result>>,
 ): ArtifactTaskBase<NativeCompileKlibTask.Result>(), BuildTask<NativeCompileKlibTask.Result> {
@@ -146,6 +149,9 @@ internal class NativeCompileKlibTask(
         val sources = fragments.flatMap { it.sourceRoots } + additionalSources.map { it.path }
         val compilerPlugins = compilerPluginsDependency.result.plugins
 
+        val nativeCompiler = nativeCompilerDependency.result.compiler
+        val nativeSdkDir = nativeSdkDependency?.result?.sdkDir
+
         val artifact = incrementalCache.execute(
             key = taskName.id.value,
             inputValues = mapOf(
@@ -156,6 +162,7 @@ internal class NativeCompileKlibTask(
             inputFiles = buildList {
                 addAll(sources)
                 addAll(libraryPaths)
+                addAll(nativeSdkInputs(platform, nativeCompiler.konanDistribution, nativeSdkDir))
                 for ((classpath) in compilerPlugins) addAll(classpath)
             },
         ) {
@@ -173,7 +180,6 @@ internal class NativeCompileKlibTask(
 
             val artifact = taskOutputRoot.path.resolve(KotlinCompilationType.LIBRARY.outputFilename(module, platform, isTest))
 
-            val nativeCompiler = nativeCompilerDependency.result.compiler
             val args = kotlinNativeCompilerArgs(
                 buildType = buildType,
                 kotlinUserSettings = kotlinUserSettings,
@@ -190,6 +196,7 @@ internal class NativeCompileKlibTask(
                 outputPath = artifact,
                 compilationType = KotlinCompilationType.LIBRARY,
                 include = null,
+                nativeSdkDir = nativeSdkDir,
             )
 
             // only for the log file, because animations take care of this

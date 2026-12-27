@@ -92,7 +92,8 @@ internal class CommonizeCInteropKlibsTask(
 
     val cinteropKlibs by ArtifactSelector(
         type = ArtifactType(CinteropKlibsArtifact::class),
-        predicate = { it.module == module },
+        // The commonizer needs the libraries of the platforms, but custom SDKs are not a part of the distribution
+        predicate = { it.module == module && it.platform != Platform.CUSTOM_SDK },
         description = "All cinterop klibs from ${module.userReadableName}",
         quantifier = Quantifier.AnyOrNone,
     )

@@ -36,6 +36,8 @@ import org.jetbrains.amper.tasks.artifacts.CinteropDefFileArtifact
 import org.jetbrains.amper.tasks.artifacts.CinteropKlibsArtifact
 import org.jetbrains.amper.tasks.artifacts.Selectors
 import org.jetbrains.amper.tasks.artifacts.api.Quantifier
+import org.jetbrains.amper.tasks.native.sdk.NativeSdkResult
+import org.jetbrains.amper.tasks.native.sdk.nativeSdkInputs
 import org.jetbrains.amper.util.BuildType
 import org.slf4j.LoggerFactory
 import java.nio.file.Path
@@ -58,6 +60,7 @@ internal class NativeCInteropGenerateKlibTask(
     private val processRunner: ProcessRunner,
     private val ignorePlatformFailures: Boolean,
     private val nativeCompilerDependency: TaskDependency<ProvideKotlinNativeCompilerTask.Result>,
+    private val nativeSdkDependency: TaskDependency<NativeSdkResult>?,
 ) : ArtifactTaskBase<TaskResult>(), BuildTask<TaskResult>, GenerateKlibsForIdeTask<TaskResult> {
     override val taskName: Name = Name(Compilation(module, platform))
 
@@ -137,6 +140,11 @@ internal class NativeCInteropGenerateKlibTask(
         val targetLeafFragment = module.leafFragments.single { it.platform == platform && !it.isTest }
         val kotlinCompilerVersion = targetLeafFragment.serializableKotlinSettings().compilerVersion
         val nativeCompiler = nativeCompilerDependency.result.compiler
+        val nativeSdkDir = nativeSdkDependency?.result?.sdkDir
+        if (platform == Platform.CUSTOM_SDK && nativeSdkDir == null) {
+            userReadableError("Module '${module.userReadableName}' has C interop definitions, but no Kotlin/Native SDK " +
+                    "with the C headers. Please specify the SDK in `settings.native.sdk`.")
+        }
 
         val results = inputDefFiles.mapConcurrently { defFile ->
             val cinteropName = defFile.path.nameWithoutExtension
@@ -149,7 +157,8 @@ internal class NativeCInteropGenerateKlibTask(
                         "kotlinVersion" to kotlinCompilerVersion.notation,
                         "macroNamesCollectingMode" to (defFile.macroNamesCollectingMode?.value ?: "none"),
                     ),
-                    inputFiles = listOf(defFile.path) + listOfNotNull(includeDir),
+                    inputFiles = listOf(defFile.path) + listOfNotNull(includeDir) +
+                            nativeSdkInputs(platform, nativeCompiler.konanDistribution, nativeSdkDir),
                 ) {
                     val outputKlib = outputKlibsDirectoryArtifact.path / module.cinteropKlibFileName(cinteropName)
                     outputKlib.createParentDirectories()
@@ -159,6 +168,10 @@ internal class NativeCInteropGenerateKlibTask(
                         add(defFile.path.pathString)
                         add("-target")
                         add(platform.nameForCompiler)
+                        if (nativeSdkDir != null) {
+                            add("-Xcustom-sdk")
+                            add(nativeSdkDir.pathString)
+                        }
                         add("-o")
                         add(outputKlib.pathString)
                         // The klib name must be unique across the whole compilation classpath, and the bare cinterop

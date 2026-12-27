@@ -20,6 +20,8 @@ import org.jetbrains.amper.processes.output.ProcessOutputMode
 import org.jetbrains.amper.tasks.EmptyTaskResult
 import org.jetbrains.amper.tasks.NativeTestRunSettings
 import org.jetbrains.amper.tasks.artifacts.ArtifactTaskBase
+import org.jetbrains.amper.tasks.native.sdk.NativeSdkResult
+import org.jetbrains.amper.tasks.native.sdk.commandToRun
 import org.jetbrains.amper.tasks.native.swiftpm.parsedLdCallArtifact
 import org.jetbrains.amper.teamcity.events.TeamCityMessageProcessor
 import org.jetbrains.amper.telemetry.setListAttribute
@@ -36,6 +38,7 @@ internal class NativeTestTask(
     override val platform: Platform,
     override val buildType: BuildType,
     private val processRunner: ProcessRunner,
+    private val nativeSdkDependency: TaskDependency<NativeSdkResult>?,
     private val linkedBinary: TaskDependency<NativeLinkTask.Result>,
 ) : ArtifactTaskBase<EmptyTaskResult>(), TestTask<EmptyTaskResult> {
     override val taskName: Name = Name(Compilation(module, platform, isTest = false, buildType))
@@ -64,7 +67,10 @@ internal class NativeTestTask(
         }
 
         val command = buildList {
-            add(executable.pathString)
+            addAll(
+                nativeSdkDependency?.result?.commandToRun(executable, module, isTest = true)
+                    ?: [executable.pathString]
+            )
             addAll(runSettings.toNativeTestExecutableArgs())
         }
 

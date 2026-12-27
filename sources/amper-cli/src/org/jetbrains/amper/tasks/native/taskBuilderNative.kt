@@ -18,6 +18,9 @@ import org.jetbrains.amper.tasks.ProjectTasksBuilder
 import org.jetbrains.amper.tasks.ProjectTasksBuilder.Companion.getTaskOutputPath
 import org.jetbrains.amper.tasks.ResolveExternalDependenciesTask
 import org.jetbrains.amper.tasks.getModuleDependencies
+import org.jetbrains.amper.tasks.native.sdk.canBeLinkedFor
+import org.jetbrains.amper.tasks.native.sdk.nativeCompilerTaskName
+import org.jetbrains.amper.tasks.native.sdk.nativeSdkTaskName
 import org.jetbrains.amper.util.BuildType
 
 private fun isIosApp(platform: Platform, module: AmperModule) =
@@ -47,7 +50,8 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                 incrementalCache = context.incrementalCache,
                 processRunner = context.processRunner,
                 ignorePlatformFailures = cinteropGenSettings.ignorePlatformFailures,
-                nativeCompilerDependency = dependOn(ProvideKotlinNativeCompilerTask.Name(module.kotlinVersion)),
+                nativeCompilerDependency = dependOn(nativeCompilerTaskName(module, platform)),
+                nativeSdkDependency = nativeSdkTaskName(module, platform)?.let { dependOn(it) },
             )
         }
     }
@@ -94,7 +98,8 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                     processRunner = context.processRunner,
                     terminal = context.terminal,
                     compilerPluginsDependency = dependOn(compilerPluginsTaskName),
-                    nativeCompilerDependency = dependOn(ProvideKotlinNativeCompilerTask.Name(module.kotlinVersion)),
+                    nativeCompilerDependency = dependOn(nativeCompilerTaskName(module, platform)),
+                    nativeSdkDependency = nativeSdkTaskName(module, platform)?.let { dependOn(it) },
                     externalDependencies = dependOn(ResolveExternalDependenciesTask.Name(Compilation(module, platform, isTest))),
                     compileDependencies = buildList {
                         moduleDependenciesMap[module]!!.getModuleDependencies(
@@ -111,7 +116,7 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                     },
                 )
             }
-            if (needsLinkedExecutable(module, isTest)) {
+            if (needsLinkedExecutable(module, isTest) && module.canBeLinkedFor(platform)) {
                 val [linkTaskName, compilationType] = getNativeLinkTaskDetails(platform, module, isTest, buildType)
                 tasks.registerTask {
                     NativeLinkTask(
@@ -142,7 +147,8 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                         }.map { dependOn(it) },
                         processRunner = context.processRunner,
                         compilerPluginsDependency = dependOn(compilerPluginsTaskName),
-                        nativeCompilerDependency = dependOn(ProvideKotlinNativeCompilerTask.Name(module.kotlinVersion)),
+                        nativeCompilerDependency = dependOn(nativeCompilerTaskName(module, platform)),
+                        nativeSdkDependency = nativeSdkTaskName(module, platform)?.let { dependOn(it) },
                         xcodeBuildSettingsDependency = if (compilationType == KotlinCompilationType.IOS_FRAMEWORK) {
                             xcodeBuildSettingsResolution.taskDependency(module)?.let { dependOn(it) }
                         } else null,
@@ -183,6 +189,7 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                     runSettings = runSettings,
                     terminal = context.terminal,
                     processRunner = context.processRunner,
+                    nativeSdkDependency = nativeSdkTaskName(module, platform)?.let { dependOn(it) },
                     linkedBinary = linkedBinary,
                 )
             }
@@ -192,7 +199,7 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
         .alsoPlatforms(Platform.NATIVE)
         .filterNot {
             // Skip testing of ios modules, since it is handled in taskBuilderIos.kt
-            it.platform.isDescendantOf(Platform.IOS)
+            it.platform.isDescendantOf(Platform.IOS) || !it.module.canBeLinkedFor(it.platform)
         }
         .alsoBuildTypes()
         .withEach {
@@ -204,6 +211,7 @@ fun ProjectTasksBuilder.setupNativeTasks(moduleDependenciesMap: Map<AmperModule,
                     platform = platform,
                     runSettings = runSettings,
                     processRunner = context.processRunner,
+                    nativeSdkDependency = nativeSdkTaskName(module, platform)?.let { dependOn(it) },
                     linkedBinary = linkedBinary,
                 )
             }

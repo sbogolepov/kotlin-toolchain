@@ -11,7 +11,11 @@ import org.jetbrains.amper.engine.ProjectTaskName
 import org.jetbrains.amper.engine.Task
 import org.jetbrains.amper.engine.TaskDependency
 import org.jetbrains.amper.engine.TaskGraphExecutionContext
+import org.jetbrains.amper.engine.TaskName
 import org.jetbrains.amper.engine.result
+import org.jetbrains.amper.frontend.AmperModule
+import org.jetbrains.amper.frontend.Platform
+import org.jetbrains.amper.frontend.kotlinVersion
 import org.jetbrains.amper.frontend.schema.KotlinVersion
 import org.jetbrains.amper.kotlin.native.KonanDistribution
 import org.jetbrains.amper.kotlin.native.KotlinRevision
@@ -32,7 +36,7 @@ internal fun customKonanHomeForSdks(): Path? =
     System.getenv(KONAN_HOME_ENV)?.takeIf { it.isNotBlank() }?.let { Path(it).absolute() }
 
 /**
- * Provides the Kotlin/Native compiler for custom SDKs.
+ * Provides the Kotlin/Native compiler for custom SDKs and for the modules that are built with them.
  *
  * Contrary to [ProvideKotlinNativeCompilerTask], it checks that the compiler supports custom SDKs.
  */
@@ -77,6 +81,18 @@ internal class ProvideNativeSdkCompilerTask(
         internalName = "provideNativeSdkCompiler${kotlinVersion.notation}",
         operationMoniker = "provisioning Kotlin/Native compiler ${kotlinVersion.notation} for custom SDKs",
     )
+}
+
+/**
+ * The name of the task that provides the compiler to build the given [module] for the given [platform].
+ */
+internal fun nativeCompilerTaskName(
+    module: AmperModule,
+    platform: Platform,
+): TaskName<ProvideKotlinNativeCompilerTask.Result> = if (platform == Platform.CUSTOM_SDK) {
+    ProvideNativeSdkCompilerTask.Name(module.kotlinVersion)
+} else {
+    ProvideKotlinNativeCompilerTask.Name(module.kotlinVersion)
 }
 
 /**

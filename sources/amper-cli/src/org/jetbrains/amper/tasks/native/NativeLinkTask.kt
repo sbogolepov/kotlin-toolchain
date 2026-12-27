@@ -49,6 +49,8 @@ import org.jetbrains.amper.tasks.identificationPhrase
 import org.jetbrains.amper.tasks.ios.ManageXCodeProjectTask
 import org.jetbrains.amper.tasks.ios.XcodeBuildSettingsResolution
 import org.jetbrains.amper.tasks.ios.productBundleIdentifier
+import org.jetbrains.amper.tasks.native.sdk.NativeSdkResult
+import org.jetbrains.amper.tasks.native.sdk.nativeSdkInputs
 import org.jetbrains.amper.tasks.native.swiftpm.SwiftPMImportParsedLdCallArtifact
 import org.jetbrains.amper.tasks.native.swiftpm.parsedLdCallArtifact
 import org.jetbrains.amper.util.BuildType
@@ -56,7 +58,9 @@ import org.slf4j.LoggerFactory
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
 import kotlin.io.path.div
+import kotlin.io.path.exists
 import kotlin.io.path.isDirectory
+import kotlin.io.path.name
 import kotlin.io.path.pathString
 
 internal class NativeLinkTask(
@@ -78,6 +82,7 @@ internal class NativeLinkTask(
     private val processRunner: ProcessRunner,
     private val compilerPluginsDependency: TaskDependency<DownloadCompilerPluginsTask.Result>,
     private val nativeCompilerDependency: TaskDependency<ProvideKotlinNativeCompilerTask.Result>,
+    private val nativeSdkDependency: TaskDependency<NativeSdkResult>?,
     private val xcodeBuildSettingsDependency: TaskDependency<ManageXCodeProjectTask.Result>?,
     private val xcodeBuildSettingsResolution: XcodeBuildSettingsResolution,
 ): ArtifactTaskBase<NativeLinkTask.Result>(), BuildTask<NativeLinkTask.Result> {
@@ -184,10 +189,14 @@ internal class NativeLinkTask(
 
         val compilerPlugins = compilerPluginsDependency.result.plugins
 
+        val nativeCompiler = nativeCompilerDependency.result.compiler
+        val nativeSdkDir = nativeSdkDependency?.result?.sdkDir
+
         val inputFiles = buildList {
             includeArtifact?.let(::add)
             swiftPMImportParsedLdCall?.path?.let(::add)
             addAll(compiledKLibs)
+            addAll(nativeSdkInputs(platform, nativeCompiler.konanDistribution, nativeSdkDir))
             for ((classpath) in compilerPlugins) addAll(classpath)
         }
         val artifact = incrementalCache.execute(
@@ -220,7 +229,6 @@ internal class NativeLinkTask(
 
             val artifactPath = taskOutputRoot.path.resolve(compilationType.outputFilename(module, platform, isTest))
 
-            val nativeCompiler = nativeCompilerDependency.result.compiler
             val swiftPMLinkerOpts = swiftPMImportParsedLdCall?.parsedLdCall?.ldArgsForExecutable ?: emptyList()
 
             val nativeCaches = nativeCachesFor(
@@ -247,18 +255,26 @@ internal class NativeLinkTask(
                 compilationType = compilationType,
                 include = includeArtifact,
                 otherLinkerOpts = swiftPMLinkerOpts,
+                nativeSdkDir = nativeSdkDir,
                 nativeCaches = nativeCaches,
             )
 
             nativeCompiler.compile(processRunner, args, tempRoot, module)
 
-            return@execute IncrementalCache.ExecutionResult([artifactPath])
+            return@execute IncrementalCache.ExecutionResult([findArtifact(artifactPath)])
         }.outputFiles.single()
 
         return Result(
             linkedBinary = artifact,
         )
     }
+
+    /**
+     * Returns the file that the compiler has produced for the given [outputPath].
+     */
+    private fun findArtifact(outputPath: Path): Path = if (platform == Platform.CUSTOM_SDK) {
+        ["kexe", "exe"].map { outputPath.resolveSibling("${outputPath.name}.$it") }.first { it.exists() }
+    } else outputPath
 
     /**
      * The roots under which the klibs of external dependencies can be found, and which are therefore worth letting

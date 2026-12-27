@@ -187,8 +187,12 @@ enum class KotlinCompilationType(val argName: String) {
         LIBRARY -> "${moduleName(module, isTest)}.klib"
         IOS_FRAMEWORK -> IosConventions.KOTLIN_FRAMEWORK_NAME  // TODO: Allow customization
         BINARY -> {
-            val extension = if (platform.isDescendantOf(Platform.MINGW)) "exe" else "kexe"
-            "${moduleName(module, isTest)}.$extension"
+            val extension = when {
+                platform.isDescendantOf(Platform.MINGW) -> ".exe"
+                platform == Platform.CUSTOM_SDK -> "" // the compiler adds the extension that corresponds to the SDK
+                else -> ".kexe"
+            }
+            "${moduleName(module, isTest)}$extension"
         }
     }
 
@@ -286,9 +290,11 @@ internal fun selectKotlinNativeCompilerTarget(
  * Apple targets need the toolchain that only ships with Xcode, so they require a macOS host. All other native targets
  * can be cross-compiled from any supported host.
  * This is the equivalent of the Kotlin/Native `HostManager.isEnabled` check for Kotlin Toolchain's [Platform]s.
+ *
+ * The libraries for a custom SDK are only available in the SDK itself, so other targets are preferred to it.
  */
 private fun Platform.supportsKlibCompilationFrom(system: SystemInfo): Boolean =
-    !isDescendantOf(Platform.APPLE) || system.family.isMac
+    this != Platform.CUSTOM_SDK && (!isDescendantOf(Platform.APPLE) || system.family.isMac)
 
 /**
  * Whether the Kotlin/Native compiler should apply global optimizations for the given [buildType].
@@ -316,6 +322,8 @@ internal fun kotlinNativeCompilerArgs(
     refinesPaths: List<Path> = [],
     metadataManifestFile: Path? = null,
     otherLinkerOpts: List<String> = emptyList(),
+    // The custom Kotlin/Native SDK to compile with, only for Platform.CUSTOM_SDK
+    nativeSdkDir: Path? = null,
     // Only link (second-stage) compilations can use caches, it should be null in all other cases.
     nativeCaches: NativeCompilerCaches? = null,
 ): List<String> = buildList {
@@ -337,6 +345,9 @@ internal fun kotlinNativeCompilerArgs(
     // but it is left mandatory for that case as well:
     // https://jetbrains.team/p/kt/repositories/kotlin/revision/686d00ddf54aa082ed98ad87747befa04ed9168f?file=libraries%2Ftools%2Fkotlin-gradle-plugin%2Fsrc%2Fmain%2Fkotlin%2Forg%2Fjetbrains%2Fkotlin%2Fgradle%2Ftargets%2Fnative%2FKotlinNativeCompilation.kt&from-line=NEW%3A105
     add("-target=${selectKotlinNativeCompilerTarget(fragmentPlatforms).nameForCompiler}")
+    if (nativeSdkDir != null) {
+        add("-Xcustom-sdk=${nativeSdkDir.pathString}")
+    }
 
     if (refinesPaths.isNotEmpty()) {
         add("-Xrefines-paths=${refinesPaths.joinToString(",")}")

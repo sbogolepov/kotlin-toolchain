@@ -132,7 +132,8 @@ internal fun Model.nativePlatformSetsToCommonizeByKotlinVersion(): Map<KotlinVer
     for (module in modules) {
         for (fragment in module.fragments) {
             val platforms = fragment.platforms.filter { it.isDescendantOf(Platform.NATIVE) }
-            if (platforms.size > 1) {
+            // The libraries of custom SDKs are not a part of the distribution
+            if (platforms.size > 1 && Platform.CUSTOM_SDK !in platforms) {
                 val kotlinVersion = fragment.settings.kotlin.version
                 sharedPlatformSetsByKotlinVersion.getOrPut(kotlinVersion) { mutableSetOf() } += platforms.toList()
             }

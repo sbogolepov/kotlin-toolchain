@@ -1,0 +1,8 @@
+product: native/app
+
+dependencies:
+  - //shared
+
+settings:
+  native:
+    sdk: //sdk

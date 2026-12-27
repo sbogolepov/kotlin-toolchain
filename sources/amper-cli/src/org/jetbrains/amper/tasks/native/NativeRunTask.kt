@@ -20,6 +20,8 @@ import org.jetbrains.amper.processes.ProcessInput
 import org.jetbrains.amper.processes.output.ProcessOutputMode
 import org.jetbrains.amper.tasks.EmptyTaskResult
 import org.jetbrains.amper.tasks.NativeDesktopRunSettings
+import org.jetbrains.amper.tasks.native.sdk.NativeSdkResult
+import org.jetbrains.amper.tasks.native.sdk.commandToRun
 import org.jetbrains.amper.telemetry.setListAttribute
 import org.jetbrains.amper.telemetry.spanBuilder
 import org.jetbrains.amper.telemetry.use
@@ -33,6 +35,7 @@ internal class NativeRunTask(
     private val runSettings: NativeDesktopRunSettings,
     private val terminal: Terminal,
     private val processRunner: ProcessRunner,
+    private val nativeSdkDependency: TaskDependency<NativeSdkResult>?,
     private val linkedBinary: TaskDependency<NativeLinkTask.Result>,
 ) : RunTask<EmptyTaskResult> {
     override val taskName: Name = Name(Compilation(module, platform, isTest = false, buildType))
@@ -46,6 +49,8 @@ internal class NativeRunTask(
     override suspend fun run(): EmptyTaskResult {
         val executable = checkNotNull(linkedBinary.result.linkedBinary) { "Executable must always be linked" }
         val programArgs = runSettings.programArgs
+        val command = nativeSdkDependency?.result?.commandToRun(executable, module, isTest = false)
+            ?: [executable.pathString]
 
         return spanBuilder("native-run")
             .setAttribute("executable", executable.pathString)
@@ -53,7 +58,7 @@ internal class NativeRunTask(
             .use { span ->
                 val result = processRunner.runProcess(
                     workingDir = runSettings.workingDir,
-                    command = listOf(executable.pathString) + programArgs,
+                    command = command + programArgs,
                     span = span,
                     outputMode = ProcessOutputMode.Inherit, // safe because the progress widget is hidden for run tasks
                     input = ProcessInput.Inherit,

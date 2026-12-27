@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.jetbrains.amper.cli.userReadableError
 import org.jetbrains.amper.concurrency.flatMapConcurrently
 import org.jetbrains.amper.concurrency.mapConcurrently
 import org.jetbrains.amper.dependency.resolution.MavenCoordinates
@@ -20,6 +21,7 @@ import org.jetbrains.amper.engine.result
 import org.jetbrains.amper.frontend.AmperModule
 import org.jetbrains.amper.frontend.Platform
 import org.jetbrains.amper.frontend.isDescendantOf
+import org.jetbrains.amper.frontend.nativeSdkReference
 import org.jetbrains.amper.frontend.publishingSettings
 import org.jetbrains.amper.frontend.schema.Checksum
 import org.jetbrains.amper.frontend.schema.effectiveArtifactId
@@ -81,6 +83,8 @@ class PrepareMavenPublishablesTask(
 
     context(executionContext: TaskGraphExecutionContext)
     override suspend fun run(): Result {
+        checkNoSpecificNativeSdk()
+
         val depsCoordinatesOverrides = externalDependencies
             .map { it.result.coordinateOverridesForPublishing }
             .merge()
@@ -165,6 +169,18 @@ class PrepareMavenPublishablesTask(
         }
 
         return Result(publishables)
+    }
+
+    /**
+     * Checks that this module doesn't depend on a specific Kotlin/Native SDK, because the metadata of the publication
+     * can't express this. The consumers with another SDK would get a library that doesn't work for them.
+     */
+    private fun checkNoSpecificNativeSdk() {
+        if (module.nativeSdkReference == null) return
+        userReadableError(
+            "Module '${module.userReadableName}' can't be published, because it only works with the Kotlin/Native SDK " +
+                    "from its settings. To publish it for any SDK, remove `settings.native.sdk`."
+        )
     }
 
     /**
